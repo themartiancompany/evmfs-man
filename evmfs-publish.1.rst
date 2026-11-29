@@ -27,9 +27,9 @@
    If not, see <https://www.gnu.org/licenses/>.
 
 
-==============
+=================
 evmfs-publish
-==============
+=================
 
 --------------------------------------------------------
 Ethereum Virtual Machine File System publishing program
@@ -64,30 +64,30 @@ Options
 -m upload_method        It can be 'standalone' or 'simulate'.
 -r retries_max          Maximum number of retries before
                         failing.
--T call_timeout         Maximum number of milliseconds before
+-T call-timeout         Maximum number of milliseconds before
                         declaring the call failed.
 -L                      Skip check and publish and only lock
                         the file.
 -G                      Explicitly skip file encoding.
--l chunk_length         Length of the encoded chunk.
+-l chunk-length         Length of the encoded chunk.
                         On EVM networks one can write up to
                         around 24.000 characters
                         but on some network it seems it
                         is not possible to spend the amount
                         of gas needed to write that much.
--P  tasks_parallel      Tasks to perform in parallel.
+-P  tasks-parallel      Tasks to perform in parallel.
 
 
 Contract options
 =================
 
--A fs_address           Address of the EVM file system
+-A fs-address           Address of the EVM file system
                         on the network.
--B ll_address           Address of the Length Lock contract
+-B ll-address           Address of the Length Lock contract
                         on the network.
--C ccfs_address         Address of the CrossChainFileSystem
+-C ccfs-address         Address of the CrossChainFileSystem
                         contract on the network.
--V fs_version           Version of the target EVM file
+-V fs-version           Version of the target EVM file
                         system.
 
 
@@ -97,24 +97,24 @@ LibEVM options
 -u                      Whether to retrieve file system
                         address from user directory or custom
                         deployment.
--d deployments_dir      Contracts deployments directory.
+-d deployments-dir      Contracts deployments directory.
 -n network              EVM network chain ID or full name.
 
 
 Credentials options
 ====================
 
--N wallet_name>         Wallet name.
--w wallet_path          Wallet path.
--p wallet_password      Wallet password.
--s wallet_seed          Wallet seed path.
--k api_key              Etherscan-like service key.
+-N wallet-name          Wallet name.
+-w wallet-path          Wallet path.
+-p wallet-password      Wallet password.
+-s wallet-seed          Wallet seed path.
+-k api-key              Etherscan-like service key.
 
 
 Application options
 ====================
 
--W  cache_dir           Work directory
+-W  cache-dir           Work directory
 
 -h                      Display help.
 -c                      Enable color output
