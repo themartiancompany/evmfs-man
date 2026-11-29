@@ -41,7 +41,7 @@ Ethereum Virtual Machine File System operation status program
 Synopsis
 ========
 
-evmfs-status *[options]* *[files]*
+evmfs-status *[options]* *[uris]*
 
 
 Description
