@@ -139,7 +139,9 @@ See also
 * evmfs-publish -h
 * evmfs
 * evmfs-get
+* evmfs-status
 * evm-wallet
 * evm-chains-info
+* evm-contract-call
 
 .. include:: variables.rst

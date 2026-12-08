@@ -161,5 +161,6 @@ See also
 * evmfs -h
 * evmfs-get
 * evmfs-publish
+* evmfs-status
 
 .. include:: variables.rst
