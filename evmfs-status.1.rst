@@ -41,7 +41,7 @@ Ethereum Virtual Machine File System operation status program
 Synopsis
 ========
 
-evmfs-status *[options]* *[uris]*
+evmfs-status *[options]* ( *[file-or-uri]* )
 
 
 Description
@@ -58,7 +58,7 @@ Arguments
 - *uri*
   
   It can be a local file system
-  URI (a path).
+  URI (a path) or an 'evmfs://' uri.
 
 
 Networks
