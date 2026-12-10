@@ -71,7 +71,7 @@ build-man:
 	    "build/variables.rst"; \
 	fi; \
 	cd \
-	  build;
+	  build; \
 	echo \
 	  "$${PWD}"; \
 	ls \
