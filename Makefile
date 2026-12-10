@@ -63,7 +63,6 @@ build-man:
 	_GH_DOMAIN="GITHUB_NS.github.io/$(_PROJECT)-man"; \
 	cp \
 	  $(MAN_FILES) \
-	  "index.1.rst" \
 	  "build"; \
 	if [[ "$(_GITHUB_NS)" != ""  ]]; then \
 	  sed \
