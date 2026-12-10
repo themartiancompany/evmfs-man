@@ -94,7 +94,7 @@ build-gh-pages:
 	    "build" \
 	    --initial-branch \
 	      "gh-pages" || \
-	true
+	true; \
 	git \
 	  -C \
 	    "build" \
@@ -102,14 +102,14 @@ build-gh-pages:
 	    add \
 	      "origin" \
 	      "github:$(_GITHUB_NS)/$(_PROJECT)-man" || \
-	true
+	true; \
 	git \
 	  -C \
 	    "build" \
 	  pull \
 	    "origin" \
 	      "gh-pages" || \
-	true
+	true; \
 	cd \
 	  "build"; \
 	for _file in $(MAN_FILES) \
