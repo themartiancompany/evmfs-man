@@ -132,7 +132,8 @@ build-gh-pages:
 	done; \
 	rm \
 	  "$${PWD}/"*.1 \
-	  "$${PWD}/"*".1.rst"; \
+	  "$${PWD}/"*".1.rst" \
+	  "$${PWD}/"*".rst"; \
 	git \
 	  add \
 	    *".html"; \
