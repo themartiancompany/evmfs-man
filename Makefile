@@ -113,15 +113,13 @@ build-gh-pages:
 	for _file in $(MAN_FILES) \
                      "index.1.rst"; do \
 	  cat \
-	    "$${PWD}/build/$${_file%.rst}" | \
+	    "$${_file%.rst}" | \
 	    groff \
 	      -mandoc \
 	      -T \
 	        "html" > \
-	    "$${PWD}/build/$${_file%.1.rst}.html"; \
-	done
-	cd \
-	  "build"; \
+	    "$${_file%.1.rst}.html"; \
+	done; \
 	rm \
 	  "${PWD}/"*.1; \
 	git \
