@@ -34,18 +34,35 @@ evmfs manual pages
 .. [1]  `evmfs`_
 .. [2]  `evmfs-get`_
 .. [3]  `evmfs-publish`_
-.. [4]  `evmfs.js.ccget`_
-.. [5]  `evmfs.js.check`_
-.. [6]  `evmfs.js.get`_
-.. [7]  `evmfs.js.index`_
-.. [8]  `evmfs.js.lock`_
-.. [9]  `evmfs.js.publish`_
-.. [10]  `evmfs.js.publish.bulk`_
-.. [11]  `evmfs.js.verify`_
+.. [4]  `evmfs-publish`_
+.. [5]  `evmfs.js.ccget`_
+.. [6]  `evmfs.js.check`_
+.. [7]  `evmfs.js.get`_
+.. [8]  `evmfs.js.index`_
+.. [9]  `evmfs.js.lock`_
+.. [10]  `evmfs.js.publish`_
+.. [11]  `evmfs.js.publish.bulk`_
+.. [12]  `evmfs.js.verify`_
 
+
+Bugs
+====
+
+https://github.com/themartiancompany/evmfs/-/issues
+
+
+Copyright
+=========
+
+Copyright Pellegrino Prevete. AGPL-3.0.
+
+
+See also
+========
 
 * evmfs -h
 * evmfs-get
 * evmfs-publish
+* evmfs-status
 
 .. include:: variables.rst

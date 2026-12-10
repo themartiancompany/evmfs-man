@@ -21,7 +21,7 @@
 #    If not, see <https://www.gnu.org/licenses/>.
 
 _PROJECT=evmfs
-_MAN_DOMAIN ?= humaninstrumentalityproject.org
+_MAN_DOMAIN ?= man.evmfs.humaninstrumentalityproject.org
 _GITHUB_NS ?= themartiancompany
 PREFIX ?= /usr/local
 DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)
@@ -29,10 +29,12 @@ DATA_DIR=$(DESTDIR)$(PREFIX)/share/$(_PROJECT)
 MAN_DIR?=$(DESTDIR)$(PREFIX)/share/man
 
 MAN_FILES=\
-  $(wildcard *.1.rst)
+  $(wildcard \
+      *.1.rst)
 
 DOCS_FILES=\
-  $(wildcard *.md)
+  $(wildcard \
+      *.md)
 
 _INSTALL_FILE=\
   install \
