@@ -69,18 +69,15 @@ build-man:
 	    "s|insert.domain.here|$${_GH_DOMAIN}|g" \
 	    -i \
 	    "build/variables.rst"; \
-	  rst2man \
-	    "index.1.rst" \
-	    "$${PWD}/build/index.1"; \
 	fi; \
 	cd \
 	  build;
 	for _file in $(MAN_FILES); do \
 	  rst2man \
-	    "$${_file}" \
-	    "$${_file%.rst}"; \
+	    "$${PWD}/$${_file}" \
+	    "$${PWD}/$${_file%.rst}"; \
 	  rm \
-	    "$${_file}"; \
+	    "$${PWD}/$${_file}"; \
 	done; \
 
 build-gh-pages:
