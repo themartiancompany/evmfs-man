@@ -27,9 +27,9 @@
    If not, see <https://www.gnu.org/licenses/>.
 
 
-=====
+=============
 evmfs
-=====
+=============
 
 -------------------------------------
 Ethereum Virtual Machine File System
@@ -83,35 +83,63 @@ Commands
 Options
 ========
 
--m call-method          Can be standalone or 'bulk'.
--r retries-max          Maximum number of retries before
-                        failing.
--T call-timeout         Maximum number of milliseconds before
-                        declaring the call failed.
--P tasks-parallel       Tasks to perform in parallel.
+-m call-method
+
+  Can be standalone or 'bulk'.
+
+
+-r retries-max
+
+  Maximum number of retries before
+  failing.
+
+
+-T call-timeout
+
+  Maximum number of milliseconds before
+  declaring the call failed.
+
+
+-P tasks-parallel
+
+  Tasks to perform in parallel.
 
 
 Get options
 =================
 
--o output-file          Name of the file in which to save the downloaded resource.
+-o output-file
+
+  Name of the file in which to save the downloaded resource.
 
 
 Publish options
 ====================
 
--L                      Skip check and publish and only lock the file.
+-L answer
+
+  Skip check and publish and only lock the file.
+  Answer can be 'y' or 'n'.
 
 
 Contract options
 =================
 
--A fs-address           Address of the EVM file system
-                        on the network.
--B ll-address           Address of the Length Lock contract
-                        on the network.
--V fs-version           Version of the target EVM file
-                        system.
+-A fs-address
+
+  Address of the EVM file system
+  on the network.
+
+
+-B ll-address
+
+  Address of the Length Lock contract
+  on the network.
+
+-V fs-version
+
+  Version of the target EVM file
+  system.
 
 
 LibEVM options
