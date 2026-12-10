@@ -92,6 +92,12 @@ build-gh-pages:
 	    "build" \
 	    --initial-branch \
 	      "gh-pages" || \
+	git \
+	  clone \
+	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-man" \
+	    --branch \
+	      "gh-pages" \
+	    "build"; || \
 	true; \
 	git \
 	  -C \
