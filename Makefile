@@ -20,6 +20,7 @@
 #    License along with this program.
 #    If not, see <https://www.gnu.org/licenses/>.
 
+_VERSION ?= 0.0.25
 _PROJECT=evmfs
 _MAN_DOMAIN ?= man.evmfs.humaninstrumentalityproject.org
 _GITHUB_NS ?= themartiancompany
