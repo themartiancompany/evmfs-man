@@ -59,20 +59,30 @@ build-man:
 	  "s/insert.version.here/$(_VERSION)/g" \
 	  "variables.rst" > \
 	  "build/variables.rst"; \
+        _DOMAIN="$(_PROJECT).man.$(_MAN_DOMAIN)"; \
+	_GH_DOMAIN="GITHUB_NS.github.io/$(_PROJECT)-man"; \
+	cp \
+	  $(MAN_FILES) \
+	  "index.1.rst" \
+	  "build"; \
 	if [[ "$(_GITHUB_NS)" != ""  ]]; then \
 	  sed \
-	    "s/insert.domain.here/$(_PROJECT).man.$(_MAN_DOMAIN)/g" \
+	    "s|insert.domain.here|$${_GH_DOMAIN}|g" \
 	    -i \
 	    "build/variables.rst"; \
 	  rst2man \
-	    "index.rst" \
+	    "index.1.rst" \
 	    "$${PWD}/build/index.1"; \
 	fi
+	cd \
+	  build;
 	for _file in $(MAN_FILES); do \
 	  rst2man \
 	    "$${_file}" \
-	    "$${PWD}/build/$${_file%.rst}"; \
-	done
+	    "$${_file%.rst}"; \
+	done; \
+	rm \
+	  $(MAN_FILES)
 
 build-gh-pages:
 
@@ -99,8 +109,10 @@ build-gh-pages:
 	    "origin" \
 	      "gh-pages" || \
 	true
+	cd \
+	  "build"; \
 	for _file in $(MAN_FILES) \
-                     "index.rst"; do \
+                     "index.1.rst"; do \
 	  cat \
 	    "$${PWD}/build/$${_file%.rst}" | \
 	    groff \
@@ -111,6 +123,8 @@ build-gh-pages:
 	done
 	cd \
 	  "build"; \
+	rm \
+	  "${PWD}/"*.1; \
 	git \
 	  add \
 	    *".html"
