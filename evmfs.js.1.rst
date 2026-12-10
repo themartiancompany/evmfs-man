@@ -54,6 +54,31 @@ network-indipendent file system running
 on Ethereum Virtual Machine (EVM) compatible
 blockchain networks.
 
+The Javascript implementation supersedes to the GNU Bash
+implementation while retaining retro-compatibility.
+The reasons are:
+
+  * The GNU Bash implementation uses
+    the *evmfs.js.\** commands under the hood.
+  
+  * The Javascript implementation works both
+    in a computer terminal and in a
+    browser console.
+  
+  * The Javascript implementation parses
+    word options (i.e. *--option* *value*).
+  
+  * The implementations are written same way
+    and they use the same programs or their
+    correspondent Javascript implementation
+    seamlessly.
+  
+  * The full Javascript implementation is currently
+    faster than 
+
+faster because with the Bash reference implementation
+is the Javascript
+
 Commands
 =========
 
