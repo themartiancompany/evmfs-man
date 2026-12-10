@@ -76,8 +76,6 @@ build-man:
 	  build; \
 	echo \
 	  "$${PWD}"; \
-	ls \
-	  -lsh; \
 	for _file in $(MAN_FILES); do \
 	  rst2man \
 	    "$${PWD}/$${_file}" \
