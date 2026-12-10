@@ -60,7 +60,7 @@ Commands
 * *get* *[uri]*
 
   Downloads the resource at the input 'evmfs://...' URI.
-  The *-o* (*--output-file* ) must be provided with
+  The *-o* (*--output-file*) must be provided with
   a file path as argument in order to save the file on
   the computer and do not print it on standard output.
 
@@ -82,7 +82,8 @@ Commands
 Options
 ========
 
--m call-method, --call-method method
+-m call-method,
+--call-method method
 
   Can be standalone or 'bulk'.
 

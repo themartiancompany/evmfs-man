@@ -177,7 +177,8 @@ publish-gh-pages:
 	git \
 	  push \
 	    "origin" \
-	    "gh-pages"
+	    "gh-pages" \
+	    --force
 
 
 .PHONY: build-man install install-doc install-man
