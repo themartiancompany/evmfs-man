@@ -86,7 +86,7 @@ build-gh-pages:
 	true
 	git \
 	  -C \
-  	    "build" \
+	    "build" \
 	  remote \
 	    add \
 	      "origin" \
