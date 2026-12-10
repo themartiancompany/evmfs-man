@@ -97,7 +97,7 @@ build-gh-pages:
 	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-man" \
 	    --branch \
 	      "gh-pages" \
-	    "build"; || \
+	    "build" || \
 	true; \
 	git \
 	  -C \
@@ -167,10 +167,10 @@ install-man:
 publish-gh-pages:
 
 	make \
-	  "build-gh-pages"
+	  "build-gh-pages"; \
+	cd \
+	  "build"; \
 	git \
-	  -C \
-	    "build" \
 	  push \
 	    "origin" \
 	    "gh-pages"
