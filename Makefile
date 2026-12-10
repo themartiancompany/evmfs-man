@@ -72,13 +72,18 @@ build-man:
 	fi; \
 	cd \
 	  build;
+	echo \
+	  "$${PWD}"; \
+	ls \
+	  -lsh; \
 	for _file in $(MAN_FILES); do \
 	  rst2man \
 	    "$${PWD}/$${_file}" \
 	    "$${PWD}/$${_file%.rst}"; \
 	  rm \
+	    -v \
 	    "$${PWD}/$${_file}"; \
-	done; \
+	done;
 
 build-gh-pages:
 
