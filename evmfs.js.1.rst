@@ -107,8 +107,7 @@ Commands
 Options
 ========
 
--m call-method,
---call-method method
+-m call-method, --call-method method
 
   Can be standalone or 'bulk'.
 
@@ -152,21 +151,31 @@ Contract options
 
 -A fs-address, --fs-address address
 
-  Address of the EVM file system
+  Address of the EVM File System
+  *FileSystem* contract on the network.
+
+
+-B ll-address, --ll-address address
+
+  Address of the *LengthLock* contract
   on the network.
 
--B ll-address           Address of the Length Lock contract
-                        on the network.
--V fs-version           Version of the target EVM file
-                        system.
+
+-V fs-version, --fs-version version
+
+  Version of the target EVM file
+  system contract.
 
 
 LibEVM options
 ===============
 
--u                      Whether to retrieve file system
-                        address from user directory or custom
-                        deployment.
+-u, --user-level
+
+  Whether to retrieve file system
+  address from user directory or custom
+  deployment.
+
 -d deployments-dir      Contracts deployments directory.
 -n network              EVM network name (${_networks[*]}).
 
