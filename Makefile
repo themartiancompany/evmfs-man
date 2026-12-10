@@ -72,16 +72,16 @@ build-man:
 	  rst2man \
 	    "index.1.rst" \
 	    "$${PWD}/build/index.1"; \
-	fi
+	fi; \
 	cd \
 	  build;
 	for _file in $(MAN_FILES); do \
 	  rst2man \
 	    "$${_file}" \
 	    "$${_file%.rst}"; \
+	  rm \
+	    "$${_file}"; \
 	done; \
-	rm \
-	  $(MAN_FILES)
 
 build-gh-pages:
 
