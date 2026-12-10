@@ -60,7 +60,7 @@ build-man:
 	  "variables.rst" > \
 	  "build/variables.rst"; \
         _DOMAIN="$(_PROJECT).man.$(_MAN_DOMAIN)"; \
-	_GH_DOMAIN="GITHUB_NS.github.io/$(_PROJECT)-man"; \
+	_GH_DOMAIN="$(_GITHUB_NS).github.io/$(_PROJECT)-man"; \
 	cp \
 	  $(MAN_FILES) \
 	  "build"; \
