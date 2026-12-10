@@ -74,7 +74,7 @@ EVMFS deployments, refer to those programs' manuals.
 Options
 =======
 
--o output-file,         Name of the file in which to save
+-o output-file          Name of the file in which to save
                         the downloaded resource.
 -m call-method          Can be standalone or 'bulk'.
 -r retries-max          Maximum number of retries before
