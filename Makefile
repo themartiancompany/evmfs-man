@@ -20,8 +20,9 @@
 #    License along with this program.
 #    If not, see <https://www.gnu.org/licenses/>.
 
+_VERSION ?= 0.0.25
 _PROJECT=evmfs
-_MAN_DOMAIN ?= humaninstrumentalityproject.org
+_MAN_DOMAIN ?= man.evmfs.humaninstrumentalityproject.org
 _GITHUB_NS ?= themartiancompany
 PREFIX ?= /usr/local
 DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)
@@ -29,10 +30,12 @@ DATA_DIR=$(DESTDIR)$(PREFIX)/share/$(_PROJECT)
 MAN_DIR?=$(DESTDIR)$(PREFIX)/share/man
 
 MAN_FILES=\
-  $(wildcard *.1.rst)
+  $(wildcard \
+      *.1.rst)
 
 DOCS_FILES=\
-  $(wildcard *.md)
+  $(wildcard \
+      *.md)
 
 _INSTALL_FILE=\
   install \
@@ -57,20 +60,28 @@ build-man:
 	  "s/insert.version.here/$(_VERSION)/g" \
 	  "variables.rst" > \
 	  "build/variables.rst"; \
+        _DOMAIN="$(_PROJECT).man.$(_MAN_DOMAIN)"; \
+	_GH_DOMAIN="https://$(_GITHUB_NS).github.io/$(_PROJECT)-man"; \
+	cp \
+	  $(MAN_FILES) \
+	  "build"; \
 	if [[ "$(_GITHUB_NS)" != ""  ]]; then \
 	  sed \
-	    "s/insert.domain.here/$(_PROJECT).man.$(_MAN_DOMAIN)/g" \
+	    "s|insert.domain.here|$${_GH_DOMAIN}|g" \
 	    -i \
 	    "build/variables.rst"; \
-	  rst2man \
-	    "index.rst" \
-	    "$${PWD}/build/index.1"; \
-	fi
+	fi; \
+	cd \
+	  build; \
+	echo \
+	  "$${PWD}"; \
+	ls \
+	  -lsh; \
 	for _file in $(MAN_FILES); do \
 	  rst2man \
-	    "$${_file}" \
-	    "$${PWD}/build/$${_file%.rst}"; \
-	done
+	    "$${PWD}/$${_file}" \
+	    "$${PWD}/$${_file%.rst}"; \
+	done;
 
 build-gh-pages:
 
@@ -81,45 +92,52 @@ build-gh-pages:
 	    "build" \
 	    --initial-branch \
 	      "gh-pages" || \
-	true
+	git \
+	  clone \
+	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-man" \
+	    --branch \
+	      "gh-pages" \
+	    "build" || \
+	true; \
 	git \
 	  -C \
-  	    "build" \
+	    "build" \
 	  remote \
 	    add \
 	      "origin" \
 	      "github:$(_GITHUB_NS)/$(_PROJECT)-man" || \
-	true
+	true; \
 	git \
 	  -C \
 	    "build" \
 	  pull \
 	    "origin" \
 	      "gh-pages" || \
-	true
+	true; \
+	cd \
+	  "build"; \
 	for _file in $(MAN_FILES) \
-                     "index.rst"; do \
+                     "index.1.rst"; do \
 	  cat \
-	    "$${PWD}/build/$${_file%.rst}" | \
+	    "$${_file%.rst}" | \
 	    groff \
 	      -mandoc \
 	      -T \
 	        "html" > \
-	    "$${PWD}/build/$${_file%.1.rst}.html"; \
-	done
-	cd \
-	  "build"; \
+	    "$${_file%.1.rst}.html"; \
+	done; \
+	rm \
+	  "$${PWD}/"*.1 \
+	  "$${PWD}/"*".1.rst"; \
 	git \
 	  add \
-	    *".html"
+	    *".html"; \
 	git \
-	  -C \
-	    "build" \
  	  commit \
 	    -a \
 	    -S \
 	    -m \
-	    "Build manual pages."  
+	    "Build manual pages."
 
 install-doc:
 
@@ -149,10 +167,10 @@ install-man:
 publish-gh-pages:
 
 	make \
-	  "build-gh-pages"
+	  "build-gh-pages"; \
+	cd \
+	  "build"; \
 	git \
-	  -C \
-	    "build" \
 	  push \
 	    "origin" \
 	    "gh-pages"

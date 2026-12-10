@@ -5,6 +5,8 @@
      insert.domain.here/evmfs-get.html
 .. _evmfs-publish:
      insert.domain.here/evmfs-publish.html
+.. _evmfs-status:
+     insert.domain.here/evmfs-status.html
 .. _evmfs.js.ccget:
      insert.domain.here/evmfs.js.ccget.html
 .. _evmfs.js.check:
