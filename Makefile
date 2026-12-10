@@ -82,10 +82,7 @@ build-man:
 	  rst2man \
 	    "$${PWD}/$${_file}" \
 	    "$${PWD}/$${_file%.rst}"; \
-	done; \
-	rst2html \
-	  "$${PWD}/index.rst" \
-	  "$${PWD}/index.html"
+	done
 
 build-gh-pages:
 
@@ -120,8 +117,7 @@ build-gh-pages:
 	true; \
 	cd \
 	  "build"; \
-	for _file in $(MAN_FILES) \
-                     "index.1.rst"; do \
+	for _file in $(MAN_FILES); do \
 	  cat \
 	    "$${_file%.rst}" | \
 	    groff \
@@ -130,6 +126,9 @@ build-gh-pages:
 	        "html" > \
 	    "$${_file%.1.rst}.html"; \
 	done; \
+	rst2html \
+	  "$${PWD}/index.rst" \
+	  "$${PWD}/index.html"; \
 	rm \
 	  "$${PWD}/"*.1 \
 	  "$${PWD}/"*".1.rst" \
