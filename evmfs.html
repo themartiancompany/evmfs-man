@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.24.1 -->
-<!-- CreationDate: Fri Jun 19 20:43:12 2026 -->
+<!-- CreationDate: Thu Dec 10 11:06:31 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -80,12 +80,22 @@ networks.</p>
 
 <p style="margin-top: 1em">&bull;</p></td>
 <td width="1%"></td>
-<td width="9%">
+<td width="11%">
 
 
-<p style="margin-top: 1em">get</p></td>
-<td width="82%">
+<p style="margin-top: 1em"><i>get [uri]</i></p></td>
+<td width="80%">
 </td></tr>
+</table>
+
+<p style="margin-left:9%; margin-top: 1em">Downloads the
+resource at the input 'evmfs://...' URI. The <i>-o</i>
+(<i>--output-file</i> ) must be provided with a file path as
+argument in order to save the file on the computer and do
+not print it on standard output.</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
 <tr valign="top" align="left">
 <td width="6%"></td>
 <td width="2%">
@@ -93,13 +103,39 @@ networks.</p>
 
 <p style="margin-top: 1em">&bull;</p></td>
 <td width="1%"></td>
-<td width="9%">
+<td width="17%">
 
 
-<p style="margin-top: 1em">publish</p></td>
-<td width="82%">
+<p style="margin-top: 1em"><i>publish [path]</i></p></td>
+<td width="74%">
 </td></tr>
 </table>
+
+<p style="margin-left:9%; margin-top: 1em">Publishes the
+input files on the Ethereum Virtual Machine File System.</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em">&bull;</p></td>
+<td width="1%"></td>
+<td width="30%">
+
+
+<p style="margin-top: 1em"><i>status</i> (
+<i>[path-or-uri]</i> )</p></td>
+<td width="61%">
+</td></tr>
+</table>
+
+<p style="margin-left:9%; margin-top: 1em">Without
+arguments it returns information about data managed by the
+client, with arguments it returns information about the file
+managed by the client.</p>
 
 <h2>Options
 <a name="Options"></a>
@@ -107,25 +143,25 @@ networks.</p>
 
 
 
-<p style="margin-left:6%; margin-top: 1em"><b>-m&nbsp;</b><i>call_method</i></p>
+<p style="margin-left:6%; margin-top: 1em"><b>-m&nbsp;</b><i>call-method</i></p>
 
 <p style="margin-left:15%;">Can be standalone or
 'bulk'.</p>
 
 
-<p style="margin-left:6%;"><b>-r&nbsp;</b><i>retries_max</i></p>
+<p style="margin-left:6%;"><b>-r&nbsp;</b><i>retries-max</i></p>
 
 <p style="margin-left:15%;">Maximum number of retries
 before failing.</p>
 
 
-<p style="margin-left:6%;"><b>-T&nbsp;</b><i>call_timeout</i></p>
+<p style="margin-left:6%;"><b>-T&nbsp;</b><i>call-timeout</i></p>
 
 <p style="margin-left:15%;">Maximum number of milliseconds
 before declaring the call failed.</p>
 
 
-<p style="margin-left:6%;"><b>-P&nbsp;</b><i>tasks_parallel</i></p>
+<p style="margin-left:6%;"><b>-P&nbsp;</b><i>tasks-parallel</i></p>
 
 <p style="margin-left:15%;">Tasks to perform in
 parallel.</p>
@@ -136,7 +172,7 @@ parallel.</p>
 
 
 
-<p style="margin-left:6%; margin-top: 1em"><b>-o&nbsp;</b><i>output_file</i></p>
+<p style="margin-left:6%; margin-top: 1em"><b>-o&nbsp;</b><i>output-file</i></p>
 
 <p style="margin-left:15%;">Name of the file in which to
 save the downloaded resource.</p>
@@ -146,23 +182,11 @@ save the downloaded resource.</p>
 </h2>
 
 
-<table width="100%" border="0" rules="none" frame="void"
-       cellspacing="0" cellpadding="0">
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="3%">
 
+<p style="margin-left:6%; margin-top: 1em"><b>-L&nbsp;</b><i>answer</i></p>
 
-<p style="margin-top: 1em"><b>-L</b></p></td>
-<td width="6%"></td>
-<td width="58%">
-
-
-<p style="margin-top: 1em">Skip check and publish and only
-lock the file.</p></td>
-<td width="27%">
-</td></tr>
-</table>
+<p style="margin-left:15%;">Skip check and publish and only
+lock the file. Answer can be 'y' or 'n'.</p>
 
 <h2>Contract options
 <a name="Contract options"></a>
@@ -170,19 +194,19 @@ lock the file.</p></td>
 
 
 
-<p style="margin-left:6%; margin-top: 1em"><b>-A&nbsp;</b><i>fs_address</i></p>
+<p style="margin-left:6%; margin-top: 1em"><b>-A&nbsp;</b><i>fs-address</i></p>
 
 <p style="margin-left:15%;">Address of the EVM file system
 on the network.</p>
 
 
-<p style="margin-left:6%;"><b>-B&nbsp;</b><i>ll_address</i></p>
+<p style="margin-left:6%;"><b>-B&nbsp;</b><i>ll-address</i></p>
 
 <p style="margin-left:15%;">Address of the Length Lock
 contract on the network.</p>
 
 
-<p style="margin-left:6%;"><b>-V&nbsp;</b><i>fs_version</i></p>
+<p style="margin-left:6%;"><b>-V&nbsp;</b><i>fs-version</i></p>
 
 <p style="margin-left:15%;">Version of the target EVM file
 system.</p>
@@ -209,7 +233,7 @@ address from user directory or custom deployment.</p></td></tr>
 </table>
 
 
-<p style="margin-left:6%;"><b>-d&nbsp;</b><i>deployments_dir</i></p>
+<p style="margin-left:6%;"><b>-d&nbsp;</b><i>deployments-dir</i></p>
 
 <p style="margin-left:15%;">Contracts deployments
 directory.</p>
@@ -225,10 +249,30 @@ directory.</p>
 </h2>
 
 
-<p style="margin-left:6%; margin-top: 1em">-N
-wallet_name&gt; Wallet name. -w wallet_path&gt; Wallet path.
--p wallet_password&gt; Wallet password. -s wallet_seed
-Wallet seed path. -k api_key Etherscan-like service key.</p>
+
+<p style="margin-left:6%; margin-top: 1em"><b>-N&nbsp;</b><i>wallet-name</i></p>
+
+<p style="margin-left:15%;">Wallet name.</p>
+
+
+<p style="margin-left:6%;"><b>-w&nbsp;</b><i>wallet-path</i></p>
+
+<p style="margin-left:15%;">Wallet path.</p>
+
+
+<p style="margin-left:6%;"><b>-p&nbsp;</b><i>wallet-password</i></p>
+
+<p style="margin-left:15%;">Wallet password.</p>
+
+
+<p style="margin-left:6%;"><b>-s&nbsp;</b><i>wallet-seed</i></p>
+
+<p style="margin-left:15%;">Wallet seed path.</p>
+
+
+<p style="margin-left:6%;"><b>-k&nbsp;</b><i>api-key</i></p>
+
+<p style="margin-left:15%;">Etherscan-like service key.</p>
 
 <h2>Application options
 <a name="Application options"></a>
@@ -236,7 +280,7 @@ Wallet seed path. -k api_key Etherscan-like service key.</p>
 
 
 
-<p style="margin-left:6%; margin-top: 1em"><b>-W&nbsp;</b><i>cache_dir</i></p>
+<p style="margin-left:6%; margin-top: 1em"><b>-W&nbsp;</b><i>cache-dir</i></p>
 
 <p style="margin-left:15%;">Location where to temporary
 store the downloaded resource chunks.</p>

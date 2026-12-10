@@ -1,0 +1,386 @@
+<!-- Creator     : groff version 1.24.1 -->
+<!-- CreationDate: Thu Dec 10 11:06:30 2026 -->
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta name="generator" content="groff -Thtml, see www.gnu.org">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="Content-Style" content="text/css">
+<style type="text/css">
+       p       { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       pre     { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       table   { margin-top: 0; margin-bottom: 0; vertical-align: top }
+       h1      { text-align: center }
+</style>
+<title>evmfs-status</title>
+
+</head>
+<body>
+
+<h1 align="center">evmfs-status</h1>
+
+<a href="#Name">Name</a><br>
+<a href="#Synopsis">Synopsis</a><br>
+<a href="#Description">Description</a><br>
+<a href="#Arguments">Arguments</a><br>
+<a href="#Networks">Networks</a><br>
+<a href="#Options">Options</a><br>
+<a href="#Contract options">Contract options</a><br>
+<a href="#LibEVM options">LibEVM options</a><br>
+<a href="#Credentials options">Credentials options</a><br>
+<a href="#Application options">Application options</a><br>
+<a href="#Bugs">Bugs</a><br>
+<a href="#Copyright">Copyright</a><br>
+<a href="#See also">See also</a><br>
+
+<hr>
+
+
+<h2>Name
+<a name="Name"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">evmfs-status -
+Ethereum Virtual Machine File System operation status
+program</p>
+
+<h2>Synopsis
+<a name="Synopsis"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">evmfs-status
+<i>[options]</i> ( <i>[file-or-uri]</i> )</p>
+
+<h2>Description
+<a name="Description"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">Program used to
+get information about the status of operations on the
+Ethereum Virtual Machine File System (EVMFS).</p>
+
+<h2>Arguments
+<a name="Arguments"></a>
+</h2>
+
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em">&bull;</p></td>
+<td width="1%"></td>
+<td width="4%">
+
+
+<p style="margin-top: 1em"><i>uri</i></p></td>
+<td width="87%">
+</td></tr>
+</table>
+
+<p style="margin-left:9%; margin-top: 1em">It can be a
+local file system URI (a path) or an 'evmfs://' uri.</p>
+
+<h2>Networks
+<a name="Networks"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">The list of
+supported networks can be consulted using
+evm-chains-info</p>
+
+<h2>Options
+<a name="Options"></a>
+</h2>
+
+
+
+<p style="margin-left:6%; margin-top: 1em"><b>-r&nbsp;</b><i>retries-max</i></p>
+
+<p style="margin-left:15%;">Maximum number of retries
+before failing.</p>
+
+
+<p style="margin-left:6%;"><b>-T&nbsp;</b><i>call-timeout</i></p>
+
+<p style="margin-left:15%;">Maximum number of milliseconds
+before declaring the call failed.</p>
+
+
+<p style="margin-left:6%;"><b>-l&nbsp;</b><i>chunk-length</i></p>
+
+<p style="margin-left:15%;">Length of the encoded chunk. On
+EVM networks one can write up to around 24.000 characters
+but on some network it seems it is not possible to spend the
+amount of gas needed to write that much.</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="3%">
+
+
+<p><b>-P</b></p></td>
+<td width="6%"></td>
+<td width="61%">
+
+
+<p>tasks-parallel Tasks to perform in parallel.</p></td>
+<td width="24%">
+</td></tr>
+</table>
+
+<h2>Contract options
+<a name="Contract options"></a>
+</h2>
+
+
+
+<p style="margin-left:6%; margin-top: 1em"><b>-A&nbsp;</b><i>fs-address</i></p>
+
+<p style="margin-left:15%;">Address of the EVM file system
+on the network.</p>
+
+
+<p style="margin-left:6%;"><b>-B&nbsp;</b><i>ll-address</i></p>
+
+<p style="margin-left:15%;">Address of the Length Lock
+contract on the network.</p>
+
+
+<p style="margin-left:6%;"><b>-C&nbsp;</b><i>ccfs-address</i></p>
+
+<p style="margin-left:15%;">Address of the
+CrossChainFileSystem contract on the network.</p>
+
+
+<p style="margin-left:6%;"><b>-V&nbsp;</b><i>fs-version</i></p>
+
+<p style="margin-left:15%;">Version of the target EVM file
+system.</p>
+
+<h2>LibEVM options
+<a name="LibEVM options"></a>
+</h2>
+
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="3%">
+
+
+<p style="margin-top: 1em"><b>-u</b></p></td>
+<td width="6%"></td>
+<td width="85%">
+
+
+<p style="margin-top: 1em">Whether to retrieve file system
+address from user directory or custom deployment.</p></td></tr>
+</table>
+
+
+<p style="margin-left:6%;"><b>-d&nbsp;</b><i>deployments-dir</i></p>
+
+<p style="margin-left:15%;">Contracts deployments
+directory.</p>
+
+
+<p style="margin-left:6%;"><b>-n&nbsp;</b><i>network</i></p>
+
+<p style="margin-left:15%;">EVM network chain ID or full
+name.</p>
+
+<h2>Credentials options
+<a name="Credentials options"></a>
+</h2>
+
+
+
+<p style="margin-left:6%; margin-top: 1em"><b>-N&nbsp;</b><i>wallet-name</i></p>
+
+<p style="margin-left:15%;">Wallet name.</p>
+
+
+<p style="margin-left:6%;"><b>-w&nbsp;</b><i>wallet-path</i></p>
+
+<p style="margin-left:15%;">Wallet path.</p>
+
+
+<p style="margin-left:6%;"><b>-p&nbsp;</b><i>wallet-password</i></p>
+
+<p style="margin-left:15%;">Wallet password.</p>
+
+
+<p style="margin-left:6%;"><b>-s&nbsp;</b><i>wallet-seed</i></p>
+
+<p style="margin-left:15%;">Wallet seed path.</p>
+
+
+<p style="margin-left:6%;"><b>-k&nbsp;</b><i>api-key</i></p>
+
+<p style="margin-left:15%;">Etherscan-like service key.</p>
+
+<h2>Application options
+<a name="Application options"></a>
+</h2>
+
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="3%">
+
+
+<p style="margin-top: 1em"><b>-W</b></p></td>
+<td width="6%"></td>
+<td width="43%">
+
+
+<p style="margin-top: 1em">cache-dir Work directory</p></td>
+<td width="42%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="3%">
+
+
+<p style="margin-top: 1em"><b>-h</b></p></td>
+<td width="6%"></td>
+<td width="43%">
+
+
+<p style="margin-top: 1em">Display help.</p></td>
+<td width="42%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="3%">
+
+
+<p style="margin-top: 1em"><b>-c</b></p></td>
+<td width="6%"></td>
+<td width="43%">
+
+
+<p style="margin-top: 1em">Enable color output</p></td>
+<td width="42%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="3%">
+
+
+<p style="margin-top: 1em"><b>-v</b></p></td>
+<td width="6%"></td>
+<td width="43%">
+
+
+<p style="margin-top: 1em">Enable verbose output</p></td>
+<td width="42%">
+</td></tr>
+</table>
+
+<h2>Bugs
+<a name="Bugs"></a>
+</h2>
+
+
+
+<p style="margin-left:6%; margin-top: 1em">&lt;https://github.com/themartiancompany/evmfs/-/issues&gt;</p>
+
+<h2>Copyright
+<a name="Copyright"></a>
+</h2>
+
+
+<p style="margin-left:6%; margin-top: 1em">Copyright
+Pellegrino Prevete. AGPL-3.0.</p>
+
+<h2>See also
+<a name="See also"></a>
+</h2>
+
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em">&bull;</p></td>
+<td width="1%"></td>
+<td width="20%">
+
+
+<p style="margin-top: 1em">evmfs-publish -h</p></td>
+<td width="71%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em">&bull;</p></td>
+<td width="1%"></td>
+<td width="20%">
+
+
+<p style="margin-top: 1em">evmfs</p></td>
+<td width="71%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em">&bull;</p></td>
+<td width="1%"></td>
+<td width="20%">
+
+
+<p style="margin-top: 1em">evmfs-get</p></td>
+<td width="71%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em">&bull;</p></td>
+<td width="1%"></td>
+<td width="20%">
+
+
+<p style="margin-top: 1em">evm-wallet</p></td>
+<td width="71%">
+</td></tr>
+<tr valign="top" align="left">
+<td width="6%"></td>
+<td width="2%">
+
+
+<p style="margin-top: 1em">&bull;</p></td>
+<td width="1%"></td>
+<td width="20%">
+
+
+<p style="margin-top: 1em">evm-chains-info</p></td>
+<td width="71%">
+</td></tr>
+ </table>
+<hr>
+</body>
+</html>
