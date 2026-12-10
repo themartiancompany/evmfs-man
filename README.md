@@ -35,6 +35,10 @@ Includes manuals for the Bash and the Javascript
   https://github.com/themartiancompany/evmfs.js)
 client.
 
+You can browse the manuals index at
+[this resource](
+  index.rst).
+
 ## Installation
 
 The manuals in this source repo
