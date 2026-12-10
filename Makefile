@@ -64,6 +64,7 @@ build-man:
 	_GH_DOMAIN="https://$(_GITHUB_NS).github.io/$(_PROJECT)-man"; \
 	cp \
 	  $(MAN_FILES) \
+	  "index.rst" \
 	  "build"; \
 	if [[ "$(_GITHUB_NS)" != ""  ]]; then \
 	  sed \
@@ -81,7 +82,10 @@ build-man:
 	  rst2man \
 	    "$${PWD}/$${_file}" \
 	    "$${PWD}/$${_file%.rst}"; \
-	done;
+	done; \
+	rst2html \
+	  "$${PWD}/index.rst" \
+	  "$${PWD}/index.html"
 
 build-gh-pages:
 
