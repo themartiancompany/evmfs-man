@@ -61,7 +61,7 @@ build-man:
 	  "variables.rst" > \
 	  "build/variables.rst"; \
         _DOMAIN="$(_PROJECT).man.$(_MAN_DOMAIN)"; \
-	_GH_DOMAIN="$(_GITHUB_NS).github.io/$(_PROJECT)-man"; \
+	_GH_DOMAIN="https://$(_GITHUB_NS).github.io/$(_PROJECT)-man"; \
 	cp \
 	  $(MAN_FILES) \
 	  "build"; \
@@ -121,18 +121,17 @@ build-gh-pages:
 	    "$${_file%.1.rst}.html"; \
 	done; \
 	rm \
-	  "${PWD}/"*.1; \
+	  "$${PWD}/"*.1 \
+	  "$${PWD}/"*".1.rst"; \
 	git \
 	  add \
-	    *".html"
+	    *".html"; \
 	git \
-	  -C \
-	    "build" \
  	  commit \
 	    -a \
 	    -S \
 	    -m \
-	    "Build manual pages."  
+	    "Build manual pages."
 
 install-doc:
 
