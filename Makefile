@@ -81,9 +81,6 @@ build-man:
 	  rst2man \
 	    "$${PWD}/$${_file}" \
 	    "$${PWD}/$${_file%.rst}"; \
-	  rm \
-	    -v \
-	    "$${PWD}/$${_file}"; \
 	done;
 
 build-gh-pages:
