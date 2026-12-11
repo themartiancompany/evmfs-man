@@ -1,28 +1,32 @@
-# SPDX-License-Identifier: AGPL-3.0-or-later
+# SPDX-License-Identifier: AGPL-3.0
 
-#    ----------------------------------------------------------------------
+#    -----------------------------------------------------
 #    Copyright © 2024, 2025, 2026  Pellegrino Prevete
 #
 #    All rights reserved
-#    ----------------------------------------------------------------------
+#    -----------------------------------------------------
 #
-#    This program is free software: you can redistribute it and/or modify
-#    it under the terms of the GNU Affero General Public License as
-#    published by the Free Software Foundation, either version 3 of the
-#    License, or (at your option) any later version.
+#    This program is free software: you can redistribute
+#    it and/or modify it under the terms of the
+#    GNU Affero General Public License as published by
+#    the Free Software Foundation, either version 3 of
+#    the License, or (at your option) any later version.
 #
-#    This program is distributed in the hope that it will be useful,
-#    but WITHOUT ANY WARRANTY; without even the implied warranty of
-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#    GNU Affero General Public License for more details.
+#    This program is distributed in the hope that it
+#    will be useful, but WITHOUT ANY WARRANTY;
+#    without even the implied warranty of
+#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+#    See the GNU Affero General Public License for
+#    more details.
 #
-#    You should have received a copy of the GNU Affero General Public
-#    License along with this program.
+#    You should have received a copy of the
+#    GNU Affero General Public License
+#    along with this program.
 #    If not, see <https://www.gnu.org/licenses/>.
 
 _VERSION ?= 0.0.25
 _PROJECT=evmfs
-_MAN_DOMAIN ?= man.evmfs.humaninstrumentalityproject.org
+_MAN_DOMAIN ?= $(_PROJECT).man.humaninstrumentalityproject.org
 _GITHUB_NS ?= themartiancompany
 PREFIX ?= /usr/local
 DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)
@@ -60,7 +64,7 @@ build-man:
 	  "s/insert.version.here/$(_VERSION)/g" \
 	  "variables.rst" > \
 	  "build/variables.rst"; \
-        _DOMAIN="$(_PROJECT).man.$(_MAN_DOMAIN)"; \
+	_DOMAIN="$(_PROJECT).man.$(_MAN_DOMAIN)"; \
 	_GH_DOMAIN="https://$(_GITHUB_NS).github.io/$(_PROJECT)-man"; \
 	cp \
 	  $(MAN_FILES) \
