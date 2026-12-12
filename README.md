@@ -87,5 +87,5 @@ npm \
 
 ## License
 
-This manual is released by Pellegrino Prevete under the terms
+These manuals are released by Pellegrino Prevete under the terms
 of the GNU Affero General Public License version 3.
