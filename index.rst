@@ -37,9 +37,8 @@ evmfs manual pages
 .. [4]  `evmfs-status`_
 
 
-==========================
 evmfs.js manual pages
-==========================
+=======================
 
 .. [5]  `evmfs.js`_
 .. [6]  `evmfs.js.ccget`_
@@ -51,11 +50,11 @@ evmfs.js manual pages
 .. [12]  `evmfs.js.publish.bulk`_
 .. [13]  `evmfs.js.verify`_
 
-=========================
 See also
 =========================
 
 .. [14]  `EVMFS documentation`_
+.. [15]  `EVMFS Github git repository`_
 
 Bugs
 =======

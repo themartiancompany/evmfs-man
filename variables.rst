@@ -27,3 +27,5 @@
      insert.domain.here/evmfs.js.verify.html
 .. _EVMFS documentation:
      https://themartiancompany.github.io/evmfs-docs
+.. _EVMFS Github git repository:
+     https://github.com/themartiancompany/evmfs
