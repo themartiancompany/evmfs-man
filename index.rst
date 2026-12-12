@@ -27,9 +27,12 @@
    If not, see <https://www.gnu.org/licenses/>.
 
 
-=====================
-evmfs manual pages
-=====================
+=====================================================================
+Ethereum Virtual Machine File System reference clients manual pages
+=====================================================================
+
+GNU Bash reference client manual
+==================================
 
 .. [1]  `evmfs`_
 .. [2]  `evmfs-get`_
@@ -37,8 +40,8 @@ evmfs manual pages
 .. [4]  `evmfs-status`_
 
 
-evmfs.js manual pages
-=======================
+Javascript reference client manual pages
+==========================================
 
 .. [5]  `evmfs.js`_
 .. [6]  `evmfs.js.ccget`_
@@ -50,8 +53,9 @@ evmfs.js manual pages
 .. [12]  `evmfs.js.publish.bulk`_
 .. [13]  `evmfs.js.verify`_
 
+
 See also
-=========================
+============
 
 .. [14]  `EVMFS documentation`_
 .. [15]  `EVMFS Github git repository`_
