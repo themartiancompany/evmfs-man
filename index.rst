@@ -51,15 +51,20 @@ evmfs.js manual pages
 .. [12]  `evmfs.js.publish.bulk`_
 .. [13]  `evmfs.js.verify`_
 
+=========================
+See also
+=========================
+
+.. [14]  `EVMFS documentation`_
 
 Bugs
-====
+=======
 
 https://github.com/themartiancompany/evmfs/-/issues
 
 
 Copyright
-=========
+============
 
 Copyright Pellegrino Prevete. AGPL-3.0.
 
