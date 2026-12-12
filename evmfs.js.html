@@ -1,5 +1,5 @@
 <!-- Creator     : groff version 1.24.1 -->
-<!-- CreationDate: Thu Dec 10 11:51:40 2026 -->
+<!-- CreationDate: Sat Dec 12 10:13:55 2026 -->
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
 "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -66,6 +66,79 @@ uncensorable, network-indipendent file system running on
 Ethereum Virtual Machine (EVM) compatible blockchain
 networks.</p>
 
+<p style="margin-left:6%; margin-top: 1em">The Javascript
+implementation supersedes to the GNU Bash implementation
+while retaining retro-compatibility. The reasons are:</p>
+
+<table width="100%" border="0" rules="none" frame="void"
+       cellspacing="0" cellpadding="0">
+<tr valign="top" align="left">
+<td width="10%"></td>
+<td width="1%">
+
+
+<p>&bull;</p></td>
+<td width="2%"></td>
+<td width="87%">
+
+
+<p>The GNU Bash implementation uses the <i>evmfs.js.*</i>
+commands under the hood.</p></td></tr>
+<tr valign="top" align="left">
+<td width="10%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em">&bull;</p></td>
+<td width="2%"></td>
+<td width="87%">
+
+
+<p style="margin-top: 1em">The Javascript implementation
+works both in a computer terminal and in a browser
+console.</p> </td></tr>
+<tr valign="top" align="left">
+<td width="10%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em">&bull;</p></td>
+<td width="2%"></td>
+<td width="87%">
+
+
+<p style="margin-top: 1em">The Javascript implementation
+parses word options (i.e. <i>--option value</i>).</p></td></tr>
+<tr valign="top" align="left">
+<td width="10%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em">&bull;</p></td>
+<td width="2%"></td>
+<td width="87%">
+
+
+<p style="margin-top: 1em">The implementations are written
+same way and they use the same programs or their
+correspondent Javascript implementation seamlessly.</p></td></tr>
+<tr valign="top" align="left">
+<td width="10%"></td>
+<td width="1%">
+
+
+<p style="margin-top: 1em">&bull;</p></td>
+<td width="2%"></td>
+<td width="87%">
+
+
+<p style="margin-top: 1em">The full Javascript
+implementation is currently faster than</p></td></tr>
+</table>
+
+<p style="margin-left:6%; margin-top: 1em">faster because
+with the Bash reference implementation is the Javascript</p>
+
 <h2>Commands
 <a name="Commands"></a>
 </h2>
@@ -90,7 +163,7 @@ networks.</p>
 
 <p style="margin-left:9%; margin-top: 1em">Downloads the
 resource at the input 'evmfs://...' URI. The <i>-o</i>
-(<i>--output-file</i> ) must be provided with a file path as
+(<i>--output-file</i>) must be provided with a file path as
 argument in order to save the file on the computer and do
 not print it on standard output.</p>
 
@@ -196,41 +269,31 @@ lock the file. Answer can be 'y' or 'n'.</p>
 
 <p style="margin-left:6%; margin-top: 1em"><b>-A&nbsp;</b><i>fs-address</i>,&nbsp;<b>--fs-address&nbsp;</b><i>address</i></p>
 
-<p style="margin-left:15%;">Address of the EVM file system
-on the network.</p>
+<p style="margin-left:15%;">Address of the EVM File System
+<i>FileSystem</i> contract on the network.</p>
 
 
-<p style="margin-left:6%;"><b>-B&nbsp;</b><i>ll-address</i></p>
+<p style="margin-left:6%;"><b>-B&nbsp;</b><i>ll-address</i>,&nbsp;<b>--ll-address&nbsp;</b><i>address</i></p>
 
-<p style="margin-left:15%;">Address of the Length Lock
-contract on the network.</p>
+<p style="margin-left:15%;">Address of the
+<i>LengthLock</i> contract on the network.</p>
 
 
-<p style="margin-left:6%;"><b>-V&nbsp;</b><i>fs-version</i></p>
+<p style="margin-left:6%;"><b>-V&nbsp;</b><i>fs-version</i>,&nbsp;<b>--fs-version&nbsp;</b><i>version</i></p>
 
 <p style="margin-left:15%;">Version of the target EVM file
-system.</p>
+system contract.</p>
 
 <h2>LibEVM options
 <a name="LibEVM options"></a>
 </h2>
 
 
-<table width="100%" border="0" rules="none" frame="void"
-       cellspacing="0" cellpadding="0">
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="3%">
+<p style="margin-left:6%; margin-top: 1em"><b>-u</b>,
+<b>--user-level</b></p>
 
-
-<p style="margin-top: 1em"><b>-u</b></p></td>
-<td width="6%"></td>
-<td width="85%">
-
-
-<p style="margin-top: 1em">Whether to retrieve file system
-address from user directory or custom deployment.</p></td></tr>
-</table>
+<p style="margin-left:15%;">Whether to retrieve file system
+address from user directory or custom deployment.</p>
 
 
 <p style="margin-left:6%;"><b>-d&nbsp;</b><i>deployments-dir</i></p>
