@@ -26,10 +26,16 @@
    along with this program.
    If not, see <https://www.gnu.org/licenses/>.
 
+.. meta::
+   :og:title: Ethereum Virtual Machine File System (EVMFS) reference clients manual pages
+.. meta::
+   :og:description: EVMFS manuals.
+.. meta::
+   :og:image: https://raw.githubusercontent.com/themartiancompany/evmfs-data/b652049ea730193dcb0ea5f6dad56b97318352c0/evmfs-landscape.png
 
-=====================================================================
-Ethereum Virtual Machine File System reference clients manual pages
-=====================================================================
+==============================================================================
+Ethereum Virtual Machine File System (EVMFS) reference clients manual pages
+==============================================================================
 
 .. image:: https://raw.githubusercontent.com/themartiancompany/evmfs-data/b652049ea730193dcb0ea5f6dad56b97318352c0/evmfs-landscape.png
    :alt: EVMFS logo
