@@ -264,7 +264,8 @@
 <h2 id="name">Name <span id="Name"></span></h2>
 <p>evmfs-get - Ethereum Virtual Machine File System download program</p>
 <h2 id="synopsis">Synopsis <span id="Synopsis"></span></h2>
-<p>evmfs-get <em>[options] -o output-file address</em></p>
+<p><strong>evmfs-get</strong> <em>[options] -o output-file
+address</em></p>
 <h2 id="description">Description <span id="Description"></span></h2>
 <p>Program used to retrieve files from the Ethereum Virtual Machine File
 System (EVMFS).</p>
@@ -272,137 +273,86 @@ System (EVMFS).</p>
 <p>The list of supported networks can be consulted using
 <em>evm-chains-info</em>. Public EVMFS contracts' deployments' networks,
 versions and addresses available in this EVMFS install can be consulted
-using <em>evm-deployment-networks</em>, <em>evm-deployment-versions</em>
-and <em>evm-deployment-address</em>. So for example to list all the
+using <strong>evm-deployment-networks</strong>,
+<strong>evm-deployment-versions</strong> and
+<strong>evm-deployment-address</strong>. So for example to list all the
 public deployments' addresses for the <em>FileSystem</em> EVMFS contract
 one can type:</p>
-<p>evm-deployment-address <em>-a evmfs FileSystem</em></p>
+<p><strong>evm-deployment-address</strong> <em>-a evmfs
+FileSystem</em></p>
 <p>For further options, like for example how to configure user-defined
 private EVMFS deployments, refer to those programs' manuals.</p>
 <h2 id="options">Options <span id="Options"></span></h2>
-<p><strong>-o </strong><em>output-file</em></p>
+<p><strong>-o </strong><em>output-file</em>, <strong>--output-file </strong><em>path</em></p>
 <p>Name of the file in which to save the downloaded resource.</p>
-<p><strong>-m </strong><em>call-method</em></p>
+<p><strong>-m </strong><em>call-method</em>, <strong>--call-method </strong><em>method</em></p>
 <p>Can be standalone or 'bulk'.</p>
-<p><strong>-r </strong><em>retries-max</em></p>
+<p><strong>-r </strong><em>retries-max</em>, <strong>--retries-max </strong><em>number</em></p>
 <p>Maximum number of retries before failing.</p>
-<p><strong>-P </strong><em>tasks-parallel</em></p>
+<p><strong>-P </strong><em>tasks-parallel</em>, <strong>--tasks-parallel </strong><em>number</em></p>
 <p>Tasks to perform in parallel.</p>
 <h2 id="contract-options">Contract options <span
 id="Contract options"></span></h2>
-<p><strong>-A </strong><em>fs-address</em></p>
+<p><strong>-A </strong><em>fs-address</em>, <strong>--fs-address </strong><em>address</em></p>
 <p>Address of the EVM file system on the network.</p>
-<p><strong>-B </strong><em>ll-address</em></p>
+<p><strong>-B </strong><em>ll-address</em>, <strong>--ll-address </strong><em>address</em></p>
 <p>Address of the Length Lock contract on the network.</p>
-<p><strong>-C </strong><em>ccfs-address</em></p>
+<p><strong>-C </strong><em>ccfs-address</em>, <strong>--ccfs-address </strong><em>address</em></p>
 <p>Address of the CrossChainFileSystem contract on the network.</p>
-<p><strong>-V </strong><em>fs-version</em></p>
+<p><strong>-V </strong><em>fs-version</em>, <strong>--fs-version </strong><em>version</em></p>
 <p>Version of the target EVM file system.</p>
 <h2 id="libevm-options">LibEVM options <span
 id="LibEVM options"></span></h2>
-<table width="100%" data-border="0" data-rules="none" data-frame="void"
-data-cellspacing="0" data-cellpadding="0">
-<tbody>
-<tr data-valign="top" data-align="left">
-<td width="6%"></td>
-<td width="3%"><p><strong>-u</strong></p></td>
-<td width="6%"></td>
-<td width="85%"><p>Whether to retrieve file system address from user
-directory or custom deployment.</p></td>
-</tr>
-</tbody>
-</table>
-<p><strong>-d </strong><em>deployments-dir</em></p>
+<p><strong>-u</strong>, <strong>--user-level</strong></p>
+<p>Whether to retrieve file system address from user directory or custom
+deployment.</p>
+<p><strong>-d </strong><em>deployments-dir</em>, <strong>--deployments-dir </strong><em>path</em></p>
 <p>Contracts deployments directory.</p>
-<p><strong>-n </strong><em>network</em></p>
-<p>EVM network name (${_networks[*]}).</p>
+<p><strong>-n </strong><em>network</em>, <strong>--network </strong><em>network</em></p>
+<p>EVM network name, chain ID or RPC url.</p>
 <h2 id="credentials-options">Credentials options <span
 id="Credentials options"></span></h2>
-<p><strong>-N </strong><em>wallet-name</em></p>
+<p><strong>-N </strong><em>wallet-name</em>, <strong>--wallet-name </strong><em>name</em></p>
 <p>Wallet name.</p>
-<p><strong>-w </strong><em>wallet-path</em></p>
+<p><strong>-w </strong><em>wallet-path</em>, <strong>--wallet-path </strong><em>path</em></p>
 <p>Wallet path.</p>
-<p><strong>-p </strong><em>wallet-password</em></p>
+<p><strong>-p </strong><em>wallet-password</em>, <strong>--wallet-password </strong><em>path</em></p>
 <p>Wallet password.</p>
-<p><strong>-s </strong><em>wallet-seed</em></p>
+<p><strong>-s </strong><em>wallet-seed</em>, <strong>--wallet-seed </strong><em>path</em></p>
 <p>Wallet seed path.</p>
-<p><strong>-k </strong><em>api-key</em></p>
+<p><strong>-k </strong><em>api-key</em>, <strong>--api-key </strong><em>path</em></p>
 <p>Etherscan-like service key.</p>
 <h2 id="application-options">Application options <span
 id="Application options"></span></h2>
-<p><strong>-W </strong><em>cache-dir</em></p>
+<p><strong>-W </strong><em>cache-dir</em>, <strong>--cache-dir </strong><em>path</em></p>
 <p>Location where to temporary store the downloaded resource chunks.</p>
-<table width="100%" data-border="0" data-rules="none" data-frame="void"
-data-cellspacing="0" data-cellpadding="0">
-<tbody>
-<tr data-valign="top" data-align="left">
-<td width="6%"></td>
-<td width="3%"><p><strong>-h</strong></p></td>
-<td width="6%"></td>
-<td width="28%"><p>Displays help message.</p></td>
-<td width="57%"></td>
-</tr>
-<tr data-valign="top" data-align="left">
-<td width="6%"></td>
-<td width="3%"><p><strong>-c</strong></p></td>
-<td width="6%"></td>
-<td width="28%"><p>Enable color output</p></td>
-<td width="57%"></td>
-</tr>
-<tr data-valign="top" data-align="left">
-<td width="6%"></td>
-<td width="3%"><p><strong>-v</strong></p></td>
-<td width="6%"></td>
-<td width="28%"><p>Enable verbose output</p></td>
-<td width="57%"></td>
-</tr>
-</tbody>
-</table>
+<p><strong>-h</strong>, <strong>--help</strong></p>
+<p>Displays help message.</p>
+<p><strong>-c</strong>, <strong>--color</strong></p>
+<p>Enable color output.</p>
+<p><strong>-v</strong>, <strong>--verbose</strong></p>
+<p>Enable verbose output.</p>
 <h2 id="bugs">Bugs <span id="Bugs"></span></h2>
 <p>&lt;https://github.com/themartiancompany/evmfs/-/issues&gt;</p>
 <h2 id="copyright">Copyright <span id="Copyright"></span></h2>
 <p>Copyright Pellegrino Prevete. AGPL-3.0.</p>
 <h2 id="see-also">See also <span id="See also"></span></h2>
-<table width="100%" data-border="0" data-rules="none" data-frame="void"
-data-cellspacing="0" data-cellpadding="0">
-<tbody>
-<tr data-valign="top" data-align="left">
-<td width="6%"></td>
-<td width="2%"><p>•</p></td>
-<td width="1%"></td>
-<td width="21%"><p>evmfs</p></td>
-<td width="70%"></td>
-</tr>
-<tr data-valign="top" data-align="left">
-<td width="6%"></td>
-<td width="2%"><p>•</p></td>
-<td width="1%"></td>
-<td width="21%"><p>evmfs-publish</p></td>
-<td width="70%"></td>
-</tr>
-<tr data-valign="top" data-align="left">
-<td width="6%"></td>
-<td width="2%"><p>•</p></td>
-<td width="1%"></td>
-<td width="21%"><p>evmfs-status</p></td>
-<td width="70%"></td>
-</tr>
-<tr data-valign="top" data-align="left">
-<td width="6%"></td>
-<td width="2%"><p>•</p></td>
-<td width="1%"></td>
-<td width="21%"><p>evm-wallet</p></td>
-<td width="70%"></td>
-</tr>
-<tr data-valign="top" data-align="left">
-<td width="6%"></td>
-<td width="2%"><p>•</p></td>
-<td width="1%"></td>
-<td width="21%"><p>evm-contract-call</p></td>
-<td width="70%"></td>
-</tr>
-</tbody>
-</table>
+<p><strong>evmfs</strong></p>
+<p>evmfs is the reference implementation of the Ethereum Virtual Machine
+File System (EVMFS), a distributed, undeletable, uncensorable,
+network-indipendent file system running on Ethereum Virtual Machine
+(EVM) compatible blockchain networks.</p>
+<p><strong>evmfs-publish</strong></p>
+<p>Program used to publish (upload) files on the Ethereum Virtual
+Machine File System (EVMFS).</p>
+<p><strong>evmfs-status</strong></p>
+<p>Program used to get information about the status of operations on the
+Ethereum Virtual Machine File System (EVMFS).</p>
+<p><strong>evm-wallet</strong></p>
+<p>Ethereum Virtual Machine (EVM) compatible networks' cryptocurrency
+wallet.</p>
+<p><strong>evm-contract-call</strong></p>
+<p>Runs a smart contract function.</p>
 <hr />
 </body>
 </html>
