@@ -1,409 +1,358 @@
-<!-- Creator     : groff version 1.24.1 -->
-<!-- CreationDate: Sat Dec 12 16:26:18 2026 -->
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-"http://www.w3.org/TR/html4/loose.dtd">
-<html>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta name="generator" content="groff -Thtml, see www.gnu.org">
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta name="Content-Style" content="text/css">
-<style type="text/css">
-       p       { margin-top: 0; margin-bottom: 0; vertical-align: top }
-       pre     { margin-top: 0; margin-bottom: 0; vertical-align: top }
-       table   { margin-top: 0; margin-bottom: 0; vertical-align: top }
-       h1      { text-align: center }
-</style>
-<title>evmfs</title>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>evmfs</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 80%;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <meta
+    property="og:type"
+    content="article"
+  />
+  <meta
+    name="twitter:card"
+    content="summary_large_image"
+  />
+  <meta
+     property="og:title"
+     content="evmfs manual"
+  />
+  <meta
+   property="og:description"
+   content="The 'evmfs' Ethereum Virtual Machine File System reference command-line program manual."
+  />
+  <meta
+    property="og:url"
+    content="https://themartiancompany/github.io/evmfs-man/evmfs.html"
+  />
+  <meta
+    property="og:image"
+    content="https://raw.githubusercontent.com/themartiancompany/evmfs-data/b652049ea730193dcb0ea5f6dad56b97318352c0/evmfs-landscape.png"
+  />
+  <meta
+    property="og:image:width"
+    content="1200"
+  />
+  <meta
+    property="og:image:height"
+    content="630"
+  />
+  <meta
+    property="og:author"
+    content="Pellegrino Prevete"
+  />
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
 
+    @media (prefers-color-scheme: dark) {
+      html {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      body {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      a {
+        color: #8ab4f8;
+      }
+      a:visited {
+        color: #c58af9;
+      }
+      pre, code {
+        background-color: #1e1e1e;
+        color: #f8f8f2;
+      }
+      blockquote {
+        color: #a0a0a0;
+        border-left-color: #444;
+      }
+      hr {
+        border-color: #444;
+      }
+    }
+  </style>
 </head>
 <body>
-
-<h1 align="center">evmfs</h1>
-
-<a href="#Name">Name</a><br>
-<a href="#Synopsis">Synopsis</a><br>
-<a href="#Description">Description</a><br>
-<a href="#Commands">Commands</a><br>
-<a href="#Options">Options</a><br>
-<a href="#Get options">Get options</a><br>
-<a href="#Publish options">Publish options</a><br>
-<a href="#Contract options">Contract options</a><br>
-<a href="#LibEVM options">LibEVM options</a><br>
-<a href="#Credentials options">Credentials options</a><br>
-<a href="#Application options">Application options</a><br>
-<a href="#Bugs">Bugs</a><br>
-<a href="#Copyright">Copyright</a><br>
-<a href="#See also">See also</a><br>
-
-<hr>
-
-
-<h2>Name
-<a name="Name"></a>
-</h2>
-
-
-<p style="margin-left:6%; margin-top: 1em">evmfs - Ethereum
-Virtual Machine File System</p>
-
-<h2>Synopsis
-<a name="Synopsis"></a>
-</h2>
-
-
-<p style="margin-left:6%; margin-top: 1em">evmfs
-<i>[options] command [files]</i></p>
-
-<h2>Description
-<a name="Description"></a>
-</h2>
-
-
-<p style="margin-left:6%; margin-top: 1em">evmfs is the
-reference implementation of the Ethereum Virtual Machine
-File System (EVMFS), a distributed, undeletable,
-uncensorable, network-indipendent file system running on
-Ethereum Virtual Machine (EVM) compatible blockchain
-networks.</p>
-
-<h2>Commands
-<a name="Commands"></a>
-</h2>
-
-
-<table width="100%" border="0" rules="none" frame="void"
-       cellspacing="0" cellpadding="0">
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
-<td width="1%"></td>
-<td width="11%">
-
-
-<p style="margin-top: 1em"><i>get [uri]</i></p></td>
-<td width="80%">
-</td></tr>
-</table>
-
-<p style="margin-left:9%; margin-top: 1em">Downloads the
-resource at the input 'evmfs://...' URI. The <i>-o</i>
-(<i>--output-file</i> ) must be provided with a file path as
-argument in order to save the file on the computer and do
+<header id="title-block-header">
+<h1 class="title">evmfs</h1>
+</header>
+<h1 data-align="center" id="evmfs">evmfs</h1>
+<p><a href="#Name">Name</a><br />
+<a href="#Synopsis">Synopsis</a><br />
+<a href="#Description">Description</a><br />
+<a href="#Commands">Commands</a><br />
+<a href="#Options">Options</a><br />
+<a href="#Get%20options">Get options</a><br />
+<a href="#Publish%20options">Publish options</a><br />
+<a href="#Contract%20options">Contract options</a><br />
+<a href="#LibEVM%20options">LibEVM options</a><br />
+<a href="#Credentials%20options">Credentials options</a><br />
+<a href="#Application%20options">Application options</a><br />
+<a href="#Bugs">Bugs</a><br />
+<a href="#Copyright">Copyright</a><br />
+<a href="#See%20also">See also</a><br />
+</p>
+<hr />
+<h2 id="name">Name <span id="Name"></span></h2>
+<p>evmfs - Ethereum Virtual Machine File System</p>
+<h2 id="synopsis">Synopsis <span id="Synopsis"></span></h2>
+<p><strong>evmfs</strong> <em>[options] command [files]</em></p>
+<h2 id="description">Description <span id="Description"></span></h2>
+<p>evmfs is the reference implementation of the Ethereum Virtual Machine
+File System (EVMFS), a distributed, undeletable, uncensorable,
+network-indipendent file system running on Ethereum Virtual Machine
+(EVM) compatible blockchain networks.</p>
+<h2 id="commands">Commands <span id="Commands"></span></h2>
+<p><strong>get</strong> <em>[uri]</em></p>
+<p>Downloads the resource at the input 'evmfs://...' URI. The
+<em>-o</em> (<em>--output-file</em> ) option must be provided with a
+file path as argument in order to save the file on the computer and do
 not print it on standard output.</p>
-
-<table width="100%" border="0" rules="none" frame="void"
-       cellspacing="0" cellpadding="0">
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
-<td width="1%"></td>
-<td width="17%">
-
-
-<p style="margin-top: 1em"><i>publish [path]</i></p></td>
-<td width="74%">
-</td></tr>
-</table>
-
-<p style="margin-left:9%; margin-top: 1em">Publishes the
-input files on the Ethereum Virtual Machine File System.</p>
-
-<table width="100%" border="0" rules="none" frame="void"
-       cellspacing="0" cellpadding="0">
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
-<td width="1%"></td>
-<td width="30%">
-
-
-<p style="margin-top: 1em"><i>status</i> (
-<i>[path-or-uri]</i> )</p></td>
-<td width="61%">
-</td></tr>
-</table>
-
-<p style="margin-left:9%; margin-top: 1em">Without
-arguments it returns information about data managed by the
-client, with arguments it returns information about the file
-managed by the client.</p>
-
-<h2>Options
-<a name="Options"></a>
-</h2>
-
-
-
-<p style="margin-left:6%; margin-top: 1em"><b>-m&nbsp;</b><i>call-method</i></p>
-
-<p style="margin-left:15%;">Can be standalone or
-'bulk'.</p>
-
-
-<p style="margin-left:6%;"><b>-r&nbsp;</b><i>retries-max</i></p>
-
-<p style="margin-left:15%;">Maximum number of retries
-before failing.</p>
-
-
-<p style="margin-left:6%;"><b>-T&nbsp;</b><i>call-timeout</i></p>
-
-<p style="margin-left:15%;">Maximum number of milliseconds
-before declaring the call failed.</p>
-
-
-<p style="margin-left:6%;"><b>-P&nbsp;</b><i>tasks-parallel</i></p>
-
-<p style="margin-left:15%;">Tasks to perform in
-parallel.</p>
-
-<h2>Get options
-<a name="Get options"></a>
-</h2>
-
-
-
-<p style="margin-left:6%; margin-top: 1em"><b>-o&nbsp;</b><i>output-file</i></p>
-
-<p style="margin-left:15%;">Name of the file in which to
-save the downloaded resource.</p>
-
-<h2>Publish options
-<a name="Publish options"></a>
-</h2>
-
-
-
-<p style="margin-left:6%; margin-top: 1em"><b>-L&nbsp;</b><i>answer</i></p>
-
-<p style="margin-left:15%;">Skip check and publish and only
-lock the file. Answer can be 'y' or 'n'.</p>
-
-<h2>Contract options
-<a name="Contract options"></a>
-</h2>
-
-
-
-<p style="margin-left:6%; margin-top: 1em"><b>-A&nbsp;</b><i>fs-address</i></p>
-
-<p style="margin-left:15%;">Address of the EVM file system
-on the network.</p>
-
-
-<p style="margin-left:6%;"><b>-B&nbsp;</b><i>ll-address</i></p>
-
-<p style="margin-left:15%;">Address of the Length Lock
-contract on the network.</p>
-
-
-<p style="margin-left:6%;"><b>-V&nbsp;</b><i>fs-version</i></p>
-
-<p style="margin-left:15%;">Version of the target EVM file
-system.</p>
-
-<h2>LibEVM options
-<a name="LibEVM options"></a>
-</h2>
-
-
-<table width="100%" border="0" rules="none" frame="void"
-       cellspacing="0" cellpadding="0">
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="3%">
-
-
-<p style="margin-top: 1em"><b>-u</b></p></td>
-<td width="6%"></td>
-<td width="85%">
-
-
-<p style="margin-top: 1em">Whether to retrieve file system
-address from user directory or custom deployment.</p></td></tr>
-</table>
-
-
-<p style="margin-left:6%;"><b>-d&nbsp;</b><i>deployments-dir</i></p>
-
-<p style="margin-left:15%;">Contracts deployments
-directory.</p>
-
-
-<p style="margin-left:6%;"><b>-n&nbsp;</b><i>network</i></p>
-
-<p style="margin-left:15%;">EVM network name
-(${_networks[*]}).</p>
-
-<h2>Credentials options
-<a name="Credentials options"></a>
-</h2>
-
-
-
-<p style="margin-left:6%; margin-top: 1em"><b>-N&nbsp;</b><i>wallet-name</i></p>
-
-<p style="margin-left:15%;">Wallet name.</p>
-
-
-<p style="margin-left:6%;"><b>-w&nbsp;</b><i>wallet-path</i></p>
-
-<p style="margin-left:15%;">Wallet path.</p>
-
-
-<p style="margin-left:6%;"><b>-p&nbsp;</b><i>wallet-password</i></p>
-
-<p style="margin-left:15%;">Wallet password.</p>
-
-
-<p style="margin-left:6%;"><b>-s&nbsp;</b><i>wallet-seed</i></p>
-
-<p style="margin-left:15%;">Wallet seed path.</p>
-
-
-<p style="margin-left:6%;"><b>-k&nbsp;</b><i>api-key</i></p>
-
-<p style="margin-left:15%;">Etherscan-like service key.</p>
-
-<h2>Application options
-<a name="Application options"></a>
-</h2>
-
-
-
-<p style="margin-left:6%; margin-top: 1em"><b>-W&nbsp;</b><i>cache-dir</i></p>
-
-<p style="margin-left:15%;">Location where to temporary
-store the downloaded resource chunks.</p>
-
-<table width="100%" border="0" rules="none" frame="void"
-       cellspacing="0" cellpadding="0">
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="3%">
-
-
-<p><b>-h</b></p></td>
-<td width="6%"></td>
-<td width="26%">
-
-
-<p>This message.</p></td>
-<td width="59%">
-</td></tr>
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="3%">
-
-
-<p style="margin-top: 1em"><b>-c</b></p></td>
-<td width="6%"></td>
-<td width="26%">
-
-
-<p style="margin-top: 1em">Enable color output</p></td>
-<td width="59%">
-</td></tr>
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="3%">
-
-
-<p style="margin-top: 1em"><b>-v</b></p></td>
-<td width="6%"></td>
-<td width="26%">
-
-
-<p style="margin-top: 1em">Enable verbose output</p></td>
-<td width="59%">
-</td></tr>
-</table>
-
-<h2>Bugs
-<a name="Bugs"></a>
-</h2>
-
-
-
-<p style="margin-left:6%; margin-top: 1em">&lt;https://github.com/themartiancompany/evmfs/-/issues&gt;</p>
-
-<h2>Copyright
-<a name="Copyright"></a>
-</h2>
-
-
-<p style="margin-left:6%; margin-top: 1em">Copyright
-Pellegrino Prevete. AGPL-3.0.</p>
-
-<h2>See also
-<a name="See also"></a>
-</h2>
-
-
-<table width="100%" border="0" rules="none" frame="void"
-       cellspacing="0" cellpadding="0">
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
-<td width="1%"></td>
-<td width="16%">
-
-
-<p style="margin-top: 1em">evmfs -h</p></td>
-<td width="75%">
-</td></tr>
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
-<td width="1%"></td>
-<td width="16%">
-
-
-<p style="margin-top: 1em">evmfs-get</p></td>
-<td width="75%">
-</td></tr>
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
-<td width="1%"></td>
-<td width="16%">
-
-
-<p style="margin-top: 1em">evmfs-publish</p></td>
-<td width="75%">
-</td></tr>
-<tr valign="top" align="left">
-<td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
-<td width="1%"></td>
-<td width="16%">
-
-
-<p style="margin-top: 1em">evmfs-status</p></td>
-<td width="75%">
-</td></tr>
- </table>
-<hr>
+<p><strong>publish</strong> <em>[path]</em></p>
+<p>Publishes the input files on the Ethereum Virtual Machine File
+System.</p>
+<p><strong>status</strong> ( <em>[path-or-uri]</em> )</p>
+<p>Without arguments it returns information about data managed by the
+client, with arguments it returns information about the file managed by
+the client.</p>
+<h2 id="options">Options <span id="Options"></span></h2>
+<p><strong>-m </strong><em>call-method</em>, <strong>--call-method </strong><em>method</em></p>
+<p>Can be standalone or 'bulk'.</p>
+<p><strong>-r </strong><em>retries-max</em>, <strong>--retries-max </strong><em>number</em></p>
+<p>Maximum number of retries before failing.</p>
+<p><strong>-T </strong><em>call-timeout</em>, <strong>--call-timeout </strong><em>seconds</em></p>
+<p>Maximum number of milliseconds before declaring the call failed.</p>
+<p><strong>-P </strong><em>tasks-parallel</em>, <strong>--tasks-parallel </strong><em>number</em></p>
+<p>Tasks to perform in parallel.</p>
+<h2 id="get-options">Get options <span id="Get options"></span></h2>
+<p><strong>-o </strong><em>output-file</em>, <strong>--output-file </strong><em>path</em></p>
+<p>Name of the file in which to save the downloaded resource.</p>
+<h2 id="publish-options">Publish options <span
+id="Publish options"></span></h2>
+<p><strong>-L </strong><em>answer</em>, <strong>--lock-only </strong><em>answer</em></p>
+<p>Skip check and publish and only lock the file. Answer can be 'y' or
+'n'.</p>
+<h2 id="contract-options">Contract options <span
+id="Contract options"></span></h2>
+<p><strong>-A </strong><em>fs-address</em>, <strong>--fs-address </strong><em>address</em></p>
+<p>Address of the EVM file system on the network.</p>
+<p><strong>-B </strong><em>ll-address</em>, <strong>--fs-address </strong><em>address</em></p>
+<p>Address of the Length Lock contract on the network.</p>
+<p><strong>-V </strong><em>fs-version</em>, <strong>--fs-version </strong><em>version</em></p>
+<p>Version of the target EVM file system. It can be '1.0'.</p>
+<h2 id="libevm-options">LibEVM options <span
+id="LibEVM options"></span></h2>
+<p><strong>-u</strong>, <strong>--user-level</strong></p>
+<p>Whether to retrieve file system address from user directory or custom
+deployment.</p>
+<p><strong>-d </strong><em>deployments-dir</em>, <strong>--deployments-dir </strong><em>path</em></p>
+<p>Contracts deployments directory.</p>
+<p><strong>-n </strong><em>network</em>, <strong>--network </strong><em>network</em></p>
+<p>EVM network name, chain ID (preferred), or an RPC uri.</p>
+<h2 id="credentials-options">Credentials options <span
+id="Credentials options"></span></h2>
+<p><strong>-N </strong><em>wallet-name</em>, <strong>--wallet-name </strong><em>name</em></p>
+<p>Wallet name.</p>
+<p><strong>-w </strong><em>wallet-path</em>, <strong>--wallet-path </strong><em>path</em></p>
+<p>Wallet path.</p>
+<p><strong>-p </strong><em>wallet-password</em>, <strong>--wallet-password </strong><em>path</em></p>
+<p>Wallet password path.</p>
+<p><strong>-s </strong><em>wallet-seed</em>, <strong>--wallet-seed </strong><em>path</em></p>
+<p>Wallet seed path.</p>
+<p><strong>-k </strong><em>api-key</em>, <strong>--api-key </strong><em>path</em></p>
+<p>Etherscan-like service key.</p>
+<h2 id="application-options">Application options <span
+id="Application options"></span></h2>
+<p><strong>-W </strong><em>cache-dir</em>, <strong>--cache-dir </strong><em>path</em></p>
+<p>Directory where to temporary store the downloaded resource
+chunks.</p>
+<p><strong>-h</strong>, <strong>--help</strong></p>
+<p>Display help message.</p>
+<p><strong>-c</strong>, <strong>--color</strong></p>
+<p>Enable color output.</p>
+<p><strong>-v</strong>, <strong>--verbose</strong></p>
+<p>Enable verbose output.</p>
+<h2 id="bugs">Bugs <span id="Bugs"></span></h2>
+<p>&lt;https://github.com/themartiancompany/evmfs/-/issues&gt;</p>
+<h2 id="copyright">Copyright <span id="Copyright"></span></h2>
+<p>Copyright Pellegrino Prevete. AGPL-3.0.</p>
+<h2 id="see-also">See also <span id="See also"></span></h2>
+<p><strong>evmfs-get</strong></p>
+<p>Get sub-command as a standalone command.</p>
+<p><strong>evmfs-publish</strong></p>
+<p>Publish sub-command as a standalone command.</p>
+<p><strong>evmfs-status</strong></p>
+<p>Status sub-command as a standalone command.</p>
+<hr />
 </body>
 </html>
