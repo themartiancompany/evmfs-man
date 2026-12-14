@@ -1,388 +1,423 @@
-<!-- Creator     : groff version 1.24.1 -->
-<!-- CreationDate: Sat Dec 12 16:26:19 2026 -->
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
-"http://www.w3.org/TR/html4/loose.dtd">
-<html>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
 <head>
-<meta name="generator" content="groff -Thtml, see www.gnu.org">
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta name="Content-Style" content="text/css">
-<style type="text/css">
-       p       { margin-top: 0; margin-bottom: 0; vertical-align: top }
-       pre     { margin-top: 0; margin-bottom: 0; vertical-align: top }
-       table   { margin-top: 0; margin-bottom: 0; vertical-align: top }
-       h1      { text-align: center }
-</style>
-<title>evmfs.js.get</title>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>evmfs.js.get</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 80%;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <meta
+    property="og:type"
+    content="article"
+  />
+  <meta
+    name="twitter:card"
+    content="summary_large_image"
+  />
+  <meta
+     property="og:title"
+     content="evmfs.js.get manual"
+  />
+  <meta
+   property="og:description"
+   content="The 'evmfs.js.get' command manual."
+  />
+  <meta
+    property="og:url"
+    content="https://themartiancompany/github.io/evmfs-man/evmfs.js.get.html"
+  />
+  <meta
+    property="og:image"
+    content="https://raw.githubusercontent.com/themartiancompany/evmfs-data/b652049ea730193dcb0ea5f6dad56b97318352c0/evmfs-landscape.png"
+  />
+  <meta
+    property="og:image:width"
+    content="1200"
+  />
+  <meta
+    property="og:image:height"
+    content="630"
+  />
+  <meta
+    property="og:author"
+    content="Pellegrino Prevete"
+  />
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
 
+    @media (prefers-color-scheme: dark) {
+      html {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      body {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      a {
+        color: #8ab4f8;
+      }
+      a:visited {
+        color: #c58af9;
+      }
+      pre, code {
+        background-color: #1e1e1e;
+        color: #f8f8f2;
+      }
+      blockquote {
+        color: #a0a0a0;
+        border-left-color: #444;
+      }
+      hr {
+        border-color: #444;
+      }
+    }
+  </style>
 </head>
 <body>
-
-<h1 align="center">evmfs.js.get</h1>
-
-<a href="#Name">Name</a><br>
-<a href="#Synopsis">Synopsis</a><br>
-<a href="#Description">Description</a><br>
-<a href="#Arguments">Arguments</a><br>
-<a href="#Networks">Networks</a><br>
-<a href="#Options">Options</a><br>
-<a href="#Bugs">Bugs</a><br>
-<a href="#Copyright">Copyright</a><br>
-<a href="#See also">See also</a><br>
-
-<hr>
-
-
-<h2>Name
-<a name="Name"></a>
-</h2>
-
-
-<p style="margin-left:6%; margin-top: 1em">evmfs.js.get -
-Ethereum Virtual Machine File System download program</p>
-
-<h2>Synopsis
-<a name="Synopsis"></a>
-</h2>
-
-
-<p style="margin-left:6%; margin-top: 1em">evmfs.js.get
-<i>quiet retries-max api-key-path target-network
+<header id="title-block-header">
+<h1 class="title">evmfs.js.get</h1>
+</header>
+<h1 data-align="center" id="evmfs.js.get">evmfs.js.get</h1>
+<p><a href="#Name">Name</a><br />
+<a href="#Synopsis">Synopsis</a><br />
+<a href="#Description">Description</a><br />
+<a href="#Arguments">Arguments</a><br />
+<a href="#Networks">Networks</a><br />
+<a href="#Options">Options</a><br />
+<a href="#Bugs">Bugs</a><br />
+<a href="#Copyright">Copyright</a><br />
+<a href="#See%20also">See also</a><br />
+</p>
+<hr />
+<h2 id="name">Name <span id="Name"></span></h2>
+<p>evmfs.js.get - Ethereum Virtual Machine File System download
+program</p>
+<h2 id="synopsis">Synopsis <span id="Synopsis"></span></h2>
+<p>evmfs.js.get <em>quiet retries-max api-key-path target-network
 deployments-dir *fs-version rpc-selection contract-address
-contract-abi-path contract-bytecode-path
-contract-compiler-output-path *publication-namespace
-index-start file-hash index-start index-end
-checkpoint-file-path chunk-file-path</i></p>
-
-<h2>Description
-<a name="Description"></a>
-</h2>
-
-
-<p style="margin-left:6%; margin-top: 1em">Program used to
-retrieve files from the Ethereum Virtual Machine File System
-(EVMFS).</p>
-
-<h2>Arguments
-<a name="Arguments"></a>
-</h2>
-
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>quiet</i></p>
-
-<p style="margin-left:10%;">Can be 'y' or 'n'. Default:
-y</p>
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>retries-max</i></p>
-
-<p style="margin-left:10%;">Maximum number of retries
-before&quot;, failing (not implemented).</p>
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>api-key-path</i></p>
-
-<p style="margin-left:10%;">Path of the API key for the
-contract ABI provider service.</p>
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>target-network</i></p>
-
-<p style="margin-left:10%;">Network on which the contract
-resides.</p>
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>deployments-dir</i></p>
-
-<p style="margin-left:10%;">Contracts deployments
-directory.</p>
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>fs-version</i></p>
-
-<p style="margin-left:10%;">Version of the target file
-system contract. Default: 1.0</p>
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>rpc-selection</i></p>
-
-<p style="margin-left:10%;">RPC selection method. Default:
-first</p>
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>contract-address</i></p>
-
-<p style="margin-left:10%;">Address of the contract.</p>
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>contract-abi-path</i></p>
-
-<p style="margin-left:10%;">Contract ABI path.</p>
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>contract-bytecode-path</i></p>
-
-<p style="margin-left:10%;">Path for the contract
-bytecode.</p>
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>contract-compiler-output-path</i></p>
-
-<p style="margin-left:10%;">Path for the contract compiler
-output path (the hardhat artifact).</p>
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>publication-namespace</i></p>
-
-<p style="margin-left:10%;">Namespace in which the file
-will be published.</p>
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>file-hash</i></p>
-
-<p style="margin-left:10%;">Hash of the file to
-publish.</p>
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>index-start</i></p>
-
-<p style="margin-left:10%;">Chunk index from where to
-start.</p>
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>index-end</i></p>
-
-<p style="margin-left:10%;">Final chunk index to
-download.</p>
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>checkpoint-file-path</i></p>
-
-<p style="margin-left:10%;">Checkpoint file on which latest
-downloaded chunk index is saved in case node was to
-crash.</p>
-
-
-<p style="margin-left:6%; margin-top: 1em"><i>[chunk_file_path]</i></p>
-
-<p style="margin-left:10%;">Files in which to write the
-chunks.</p>
-
-<h2>Networks
-<a name="Networks"></a>
-</h2>
-
-
-<p style="margin-left:6%; margin-top: 1em">The list of
-supported networks can be consulted using
-<i>evm-chains-info</i>. Public EVMFS contracts' deployments'
-networks, versions and addresses available in this EVMFS
-install can be consulted using
-<i>evm-deployment-networks</i>,
-<i>evm-deployment-versions</i> and
-<i>evm-deployment-address</i>. So for example to list all
-the public deployments' addresses for the <i>FileSystem</i>
-EVMFS contract one can type:</p>
-
-
-<p style="margin-left:6%; margin-top: 1em">evm-deployment-address
-<i>-a evmfs FileSystem</i></p>
-
-<p style="margin-left:6%; margin-top: 1em">For further
-options, like for example how to configure user-defined
-private EVMFS deployments, refer to those programs'
-manuals.</p>
-
-<h2>Options
-<a name="Options"></a>
-</h2>
-
-
-<table width="100%" border="0" rules="none" frame="void"
-       cellspacing="0" cellpadding="0">
-<tr valign="top" align="left">
+contract-abi-path contract-bytecode-path contract-compiler-output-path
+*publication-namespace index-start file-hash index-start index-end
+checkpoint-file-path chunk-file-path</em></p>
+<h2 id="description">Description <span id="Description"></span></h2>
+<p>Program used to retrieve files from the Ethereum Virtual Machine File
+System (EVMFS).</p>
+<h2 id="arguments">Arguments <span id="Arguments"></span></h2>
+<p><em>quiet</em></p>
+<p>Can be 'y' or 'n'. Default: y</p>
+<p><em>retries-max</em></p>
+<p>Maximum number of retries before", failing (not implemented).</p>
+<p><em>api-key-path</em></p>
+<p>Path of the API key for the contract ABI provider service.</p>
+<p><em>target-network</em></p>
+<p>Network on which the contract resides.</p>
+<p><em>deployments-dir</em></p>
+<p>Contracts deployments directory.</p>
+<p><em>fs-version</em></p>
+<p>Version of the target file system contract. Default: 1.0</p>
+<p><em>rpc-selection</em></p>
+<p>RPC selection method. Default: first</p>
+<p><em>contract-address</em></p>
+<p>Address of the contract.</p>
+<p><em>contract-abi-path</em></p>
+<p>Contract ABI path.</p>
+<p><em>contract-bytecode-path</em></p>
+<p>Path for the contract bytecode.</p>
+<p><em>contract-compiler-output-path</em></p>
+<p>Path for the contract compiler output path (the hardhat
+artifact).</p>
+<p><em>publication-namespace</em></p>
+<p>Namespace in which the file will be published.</p>
+<p><em>file-hash</em></p>
+<p>Hash of the file to publish.</p>
+<p><em>index-start</em></p>
+<p>Chunk index from where to start.</p>
+<p><em>index-end</em></p>
+<p>Final chunk index to download.</p>
+<p><em>checkpoint-file-path</em></p>
+<p>Checkpoint file on which latest downloaded chunk index is saved in
+case node was to crash.</p>
+<p><em>[chunk_file_path]</em></p>
+<p>Files in which to write the chunks.</p>
+<h2 id="networks">Networks <span id="Networks"></span></h2>
+<p>The list of supported networks can be consulted using
+<em>evm-chains-info</em>. Public EVMFS contracts' deployments' networks,
+versions and addresses available in this EVMFS install can be consulted
+using <em>evm-deployment-networks</em>, <em>evm-deployment-versions</em>
+and <em>evm-deployment-address</em>. So for example to list all the
+public deployments' addresses for the <em>FileSystem</em> EVMFS contract
+one can type:</p>
+<p>evm-deployment-address <em>-a evmfs FileSystem</em></p>
+<p>For further options, like for example how to configure user-defined
+private EVMFS deployments, refer to those programs' manuals.</p>
+<h2 id="options">Options <span id="Options"></span></h2>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
 <td width="6%"></td>
-<td width="3%">
-
-
-<p style="margin-top: 1em"><b>-h</b></p></td>
+<td width="3%"><p><strong>-h</strong></p></td>
 <td width="6%"></td>
-<td width="28%">
-
-
-<p style="margin-top: 1em">Displays help message.</p></td>
-<td width="57%">
-</td></tr>
-<tr valign="top" align="left">
+<td width="28%"><p>Displays help message.</p></td>
+<td width="57%"></td>
+</tr>
+<tr data-valign="top" data-align="left">
 <td width="6%"></td>
-<td width="3%">
-
-
-<p style="margin-top: 1em"><b>-v</b></p></td>
+<td width="3%"><p><strong>-v</strong></p></td>
 <td width="6%"></td>
-<td width="28%">
-
-
-<p style="margin-top: 1em">Enable verbose output</p></td>
-<td width="57%">
-</td></tr>
+<td width="28%"><p>Enable verbose output</p></td>
+<td width="57%"></td>
+</tr>
+</tbody>
 </table>
-
-<h2>Bugs
-<a name="Bugs"></a>
-</h2>
-
-
-
-<p style="margin-left:6%; margin-top: 1em">&lt;https://github.com/themartiancompany/evmfs.js/-/issues&gt;</p>
-
-<h2>Copyright
-<a name="Copyright"></a>
-</h2>
-
-
-<p style="margin-left:6%; margin-top: 1em">Copyright
-Pellegrino Prevete. AGPL-3.0.</p>
-
-<h2>See also
-<a name="See also"></a>
-</h2>
-
-
-<table width="100%" border="0" rules="none" frame="void"
-       cellspacing="0" cellpadding="0">
-<tr valign="top" align="left">
+<h2 id="bugs">Bugs <span id="Bugs"></span></h2>
+<p>&lt;https://github.com/themartiancompany/evmfs.js/-/issues&gt;</p>
+<h2 id="copyright">Copyright <span id="Copyright"></span></h2>
+<p>Copyright Pellegrino Prevete. AGPL-3.0.</p>
+<h2 id="see-also">See also <span id="See also"></span></h2>
+<table width="100%" data-border="0" data-rules="none" data-frame="void"
+data-cellspacing="0" data-cellpadding="0">
+<tbody>
+<tr data-valign="top" data-align="left">
 <td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
+<td width="2%"><p>•</p></td>
 <td width="1%"></td>
-<td width="24%">
-
-
-<p style="margin-top: 1em">evmfs.js.check</p></td>
-<td width="67%">
-</td></tr>
-<tr valign="top" align="left">
+<td width="24%"><p>evmfs.js.check</p></td>
+<td width="67%"></td>
+</tr>
+<tr data-valign="top" data-align="left">
 <td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
+<td width="2%"><p>•</p></td>
 <td width="1%"></td>
-<td width="24%">
-
-
-<p style="margin-top: 1em">evmfs.js.get</p></td>
-<td width="67%">
-</td></tr>
-<tr valign="top" align="left">
+<td width="24%"><p>evmfs.js.get</p></td>
+<td width="67%"></td>
+</tr>
+<tr data-valign="top" data-align="left">
 <td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
+<td width="2%"><p>•</p></td>
 <td width="1%"></td>
-<td width="24%">
-
-
-<p style="margin-top: 1em">evmfs.js.index</p></td>
-<td width="67%">
-</td></tr>
-<tr valign="top" align="left">
+<td width="24%"><p>evmfs.js.index</p></td>
+<td width="67%"></td>
+</tr>
+<tr data-valign="top" data-align="left">
 <td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
+<td width="2%"><p>•</p></td>
 <td width="1%"></td>
-<td width="24%">
-
-
-<p style="margin-top: 1em">evmfs.js.lengthlock</p></td>
-<td width="67%">
-</td></tr>
-<tr valign="top" align="left">
+<td width="24%"><p>evmfs.js.lengthlock</p></td>
+<td width="67%"></td>
+</tr>
+<tr data-valign="top" data-align="left">
 <td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
+<td width="2%"><p>•</p></td>
 <td width="1%"></td>
-<td width="24%">
-
-
-<p style="margin-top: 1em">evmfs.js.lock</p></td>
-<td width="67%">
-</td></tr>
-<tr valign="top" align="left">
+<td width="24%"><p>evmfs.js.lock</p></td>
+<td width="67%"></td>
+</tr>
+<tr data-valign="top" data-align="left">
 <td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
+<td width="2%"><p>•</p></td>
 <td width="1%"></td>
-<td width="24%">
-
-
-<p style="margin-top: 1em">evmfs.js.publish</p></td>
-<td width="67%">
-</td></tr>
-<tr valign="top" align="left">
+<td width="24%"><p>evmfs.js.publish</p></td>
+<td width="67%"></td>
+</tr>
+<tr data-valign="top" data-align="left">
 <td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
+<td width="2%"><p>•</p></td>
 <td width="1%"></td>
-<td width="24%">
-
-
-<p style="margin-top: 1em">evmfs.js.veryfy</p></td>
-<td width="67%">
-</td></tr>
-<tr valign="top" align="left">
+<td width="24%"><p>evmfs.js.veryfy</p></td>
+<td width="67%"></td>
+</tr>
+<tr data-valign="top" data-align="left">
 <td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
+<td width="2%"><p>•</p></td>
 <td width="1%"></td>
-<td width="24%">
-
-
-<p style="margin-top: 1em">evmfs</p></td>
-<td width="67%">
-</td></tr>
-<tr valign="top" align="left">
+<td width="24%"><p>evmfs</p></td>
+<td width="67%"></td>
+</tr>
+<tr data-valign="top" data-align="left">
 <td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
+<td width="2%"><p>•</p></td>
 <td width="1%"></td>
-<td width="24%">
-
-
-<p style="margin-top: 1em">evmfs-publish</p></td>
-<td width="67%">
-</td></tr>
-<tr valign="top" align="left">
+<td width="24%"><p>evmfs-publish</p></td>
+<td width="67%"></td>
+</tr>
+<tr data-valign="top" data-align="left">
 <td width="6%"></td>
-<td width="2%">
-
-
-<p style="margin-top: 1em">&bull;</p></td>
+<td width="2%"><p>•</p></td>
 <td width="1%"></td>
-<td width="24%">
-
-
-<p style="margin-top: 1em">evm-wallet</p></td>
-<td width="67%">
-</td></tr>
- </table>
-<hr>
+<td width="24%"><p>evm-wallet</p></td>
+<td width="67%"></td>
+</tr>
+</tbody>
+</table>
+<hr />
 </body>
 </html>
