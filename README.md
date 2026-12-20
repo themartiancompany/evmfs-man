@@ -26,6 +26,18 @@
 
 # Ethereum Virtual Machine File System (EVMFS) manuals
 
+<div
+   align="center">
+  <a
+     href="https://evmfs.humaninstrumentalityproject.org">
+    <img
+       src="https://evmfs.data.humaninstrumentalityproject.org/evmfs-landscape.png"
+       width="500"
+    />
+  </a>
+</div>
+
+
 The [Ethereum Virtual Machine File System](
   https://evmfs.humaninstrumentalityproject.org)
 (EVMFS) manuals.
