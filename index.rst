@@ -39,31 +39,32 @@ Ethereum Virtual Machine File System (EVMFS) reference clients manual pages
 GNU Bash reference client manual
 ==================================
 
-.. [1]  `evmfs`_
-.. [2]  `evmfs-get`_
-.. [3]  `evmfs-publish`_
-.. [4]  `evmfs-status`_
+.. [1]  |evmfs|_
+.. [2]  |evmfs-get|_
+.. [3]  |evmfs-publish|_
+.. [4]  |evmfs-status|_
 
 
 Javascript reference client manual pages
 ==========================================
 
-.. [5]  `evmfs.js`_
-.. [6]  `evmfs.js.ccget`_
-.. [7]  `evmfs.js.check`_
-.. [8]  `evmfs.js.get`_
-.. [9]  `evmfs.js.index`_
-.. [10]  `evmfs.js.lock`_
-.. [11]  `evmfs.js.publish`_
-.. [12]  `evmfs.js.publish.bulk`_
-.. [13]  `evmfs.js.verify`_
+.. [5]  |evmfs.js|_
+.. [6]  |evmfs.js.ccget|_
+.. [7]  |evmfs.js.check|_
+.. [8]  |evmfs.js.get|_
+.. [9]  |evmfs.js.index|_
+.. [10]  |evmfs.js.lock|_
+.. [11]  |evmfs.js.publish|_
+.. [12]  |evmfs.js.publish.bulk|_
+.. [13]  |evmfs.js.verify|_
 
 
 See also
 ============
 
 .. [14]  `EVMFS documentation`_
-.. [15]  `EVMFS Github git repository`_
+.. [15]  `EVMFS Github source code git repository mirror`_
+.. [16]  `Project's website`_
 
 Bugs
 =======

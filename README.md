@@ -27,7 +27,7 @@
 # Ethereum Virtual Machine File System (EVMFS) manuals
 
 The [Ethereum Virtual Machine File System](
-  https://github.com/themartiancompany/evmfs)
+  https://evmfs.humaninstrumentalityproject.org)
 (EVMFS) manuals.
 
 Includes manuals for the Bash and the Javascript
@@ -35,10 +35,20 @@ Includes manuals for the Bash and the Javascript
   https://github.com/themartiancompany/evmfs.js)
 client.
 
-You can browse the manuals in HTML on this
-repository's
-[Github Pages](
+The manuals in HTML format are published on
+[`evmfs.man.humaninstrumentalityproject.org`](
+  https://evmfs.man.humaninstrumentalityproject.org).
+
+A mirror is on The Martian Company's
+Github on
+[`themartiancompany/evmfs-man`](
+  https://github.com/themartiancompany/evmfs-man).
+
+A mirror of the manuals in HTML format is on
+the repository's
+[Github pages](
   https://themartiancompany.github.io/evmfs-man).
+
 
 ## Installation
 
@@ -53,12 +63,12 @@ make \
 The tools have been published officially on the
 the uncensorable
 [Ur](
-  https://github.com/themartiancompany/ur)
+  https://ur.humaninstrumentalityproject.org)
 user repository and application store as
 `evmfs`.
 The source code is published on the
 [Ethereum Virtual Machine File System](
-  https://github.com/themartiancompany/evmfs)
+  https://evmfs.humaninstrumentalityproject.org)
 so it can't possibly be taken down.
 
 To install it from there just type
@@ -68,7 +78,9 @@ ur \
   evmfs
 ```
 
-A censorable HTTP Github mirror of the recipe published there,
+A censorable HTTP Github mirror of the Ur
+[universal recipe](
+  https:/ur.docs.humaninstrumentalityproject.org/UniversalRecipes.html),
 containing a full list of the software dependencies needed to run the
 tools is hosted on
 [evmfs-ur](
@@ -87,5 +99,6 @@ npm \
 
 ## License
 
-These manuals are released by Pellegrino Prevete under the terms
-of the GNU Affero General Public License version 3.
+These manuals are released by Pellegrino Prevete under the terms of the
+[GNU Affero General Public License version 3](
+  COPYING).
